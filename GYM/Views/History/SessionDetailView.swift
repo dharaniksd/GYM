@@ -1,0 +1,71 @@
+import SwiftUI
+import SwiftData
+
+struct SessionDetailView: View {
+    let session: WorkoutSession
+
+    private static let dateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateStyle = .long
+        f.timeStyle = .short
+        return f
+    }()
+
+    var body: some View {
+        List {
+            Section {
+                LabeledContent("Date", value: Self.dateFormatter.string(from: session.date))
+                if let template = session.template {
+                    LabeledContent("Template", value: template.title)
+                }
+                if session.duration > 0 {
+                    LabeledContent("Duration", value: durationString(session.duration))
+                }
+                if !session.notes.isEmpty {
+                    LabeledContent("Notes", value: session.notes)
+                }
+            }
+
+            ForEach(session.sortedExercises) { se in
+                Section(se.exercise?.name ?? "Exercise") {
+                    if se.sortedSets.isEmpty {
+                        Text("No sets logged")
+                            .foregroundStyle(.secondary)
+                            .font(.subheadline)
+                    } else {
+                        // Header row
+                        HStack {
+                            Text("Set").frame(width: 40, alignment: .leading)
+                            Spacer()
+                            Text("Weight").frame(width: 70, alignment: .trailing)
+                            Text("Reps").frame(width: 50, alignment: .trailing)
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                        ForEach(se.sortedSets) { entry in
+                            HStack {
+                                Text("\(entry.setNumber)").frame(width: 40, alignment: .leading)
+                                Spacer()
+                                Text(String(format: "%.1f kg", entry.weight))
+                                    .frame(width: 70, alignment: .trailing)
+                                Text("\(entry.reps) reps")
+                                    .frame(width: 70, alignment: .trailing)
+                            }
+                            .font(.subheadline)
+                        }
+                    }
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(session.template?.title ?? "Workout")
+        .navigationBarTitleDisplayMode(.large)
+    }
+
+    private func durationString(_ seconds: TimeInterval) -> String {
+        let m = Int(seconds) / 60
+        let s = Int(seconds) % 60
+        return String(format: "%d min %02d sec", m, s)
+    }
+}
