@@ -77,93 +77,86 @@ final class UserSettings {
     // MARK: Units
 
     var weightUnit: WeightUnit {
-        get {
-            WeightUnit(rawValue: UserDefaults.standard.string(forKey: "weightUnit") ?? "kg") ?? .kg
-        }
-        set {
-            UserDefaults.standard.set(newValue.rawValue, forKey: "weightUnit")
-        }
+        didSet { UserDefaults.standard.set(weightUnit.rawValue, forKey: "weightUnit") }
     }
 
     var distanceUnit: DistanceUnit {
-        get {
-            DistanceUnit(rawValue: UserDefaults.standard.string(forKey: "distanceUnit") ?? "km") ?? .km
-        }
-        set {
-            UserDefaults.standard.set(newValue.rawValue, forKey: "distanceUnit")
-        }
+        didSet { UserDefaults.standard.set(distanceUnit.rawValue, forKey: "distanceUnit") }
     }
 
     // MARK: Appearance
 
     var appTheme: AppTheme {
-        get {
-            AppTheme(rawValue: UserDefaults.standard.string(forKey: "appTheme") ?? "system") ?? .system
-        }
-        set {
-            UserDefaults.standard.set(newValue.rawValue, forKey: "appTheme")
-        }
+        didSet { UserDefaults.standard.set(appTheme.rawValue, forKey: "appTheme") }
     }
 
     // MARK: Workout Defaults
 
     var restTimerDuration: Int {
-        get {
-            let val = UserDefaults.standard.integer(forKey: "restTimerDuration")
-            return (val > 0) ? min(max(val, 10), 600) : 90
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: "restTimerDuration")
-        }
+        didSet { UserDefaults.standard.set(restTimerDuration, forKey: "restTimerDuration") }
     }
 
     var enableRestTimerSound: Bool {
-        get {
-            if UserDefaults.standard.object(forKey: "enableRestTimerSound") == nil { return true }
-            return UserDefaults.standard.bool(forKey: "enableRestTimerSound")
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "enableRestTimerSound") }
+        didSet { UserDefaults.standard.set(enableRestTimerSound, forKey: "enableRestTimerSound") }
     }
 
     var enableHapticFeedback: Bool {
-        get {
-            if UserDefaults.standard.object(forKey: "enableHapticFeedback") == nil { return true }
-            return UserDefaults.standard.bool(forKey: "enableHapticFeedback")
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "enableHapticFeedback") }
+        didSet { UserDefaults.standard.set(enableHapticFeedback, forKey: "enableHapticFeedback") }
+    }
+
+    var setCompletionNotificationsEnabled: Bool {
+        didSet { UserDefaults.standard.set(setCompletionNotificationsEnabled, forKey: "setCompletionNotificationsEnabled") }
     }
 
     var defaultWeightIncrement: Double {
-        get {
-            let val = UserDefaults.standard.double(forKey: "defaultWeightIncrement")
-            return val > 0 ? val : 2.5
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "defaultWeightIncrement") }
+        didSet { UserDefaults.standard.set(defaultWeightIncrement, forKey: "defaultWeightIncrement") }
     }
 
     // MARK: Body
 
     var showBodyweightInStats: Bool {
-        get {
-            if UserDefaults.standard.object(forKey: "showBodyweightInStats") == nil { return true }
-            return UserDefaults.standard.bool(forKey: "showBodyweightInStats")
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "showBodyweightInStats") }
+        didSet { UserDefaults.standard.set(showBodyweightInStats, forKey: "showBodyweightInStats") }
     }
 
     var userBodyweight: Double {
-        get { UserDefaults.standard.double(forKey: "userBodyweight") }
-        set { UserDefaults.standard.set(newValue, forKey: "userBodyweight") }
+        didSet { UserDefaults.standard.set(userBodyweight, forKey: "userBodyweight") }
     }
 
     // MARK: Calendar
 
     var weekStartDay: Int {
-        get {
-            let val = UserDefaults.standard.integer(forKey: "weekStartDay")
-            return val > 0 ? val : 2   // 1 = Sunday, 2 = Monday
-        }
-        set { UserDefaults.standard.set(newValue, forKey: "weekStartDay") }
+        didSet { UserDefaults.standard.set(weekStartDay, forKey: "weekStartDay") }
+    }
+
+    // MARK: Init (loads persisted values)
+
+    private init() {
+        let ud = UserDefaults.standard
+
+        weightUnit = WeightUnit(rawValue: ud.string(forKey: "weightUnit") ?? "kg") ?? .kg
+        distanceUnit = DistanceUnit(rawValue: ud.string(forKey: "distanceUnit") ?? "km") ?? .km
+        appTheme = AppTheme(rawValue: ud.string(forKey: "appTheme") ?? "system") ?? .system
+
+        let restVal = ud.integer(forKey: "restTimerDuration")
+        restTimerDuration = restVal > 0 ? min(max(restVal, 10), 600) : 90
+
+        enableRestTimerSound = ud.object(forKey: "enableRestTimerSound") == nil
+            ? true : ud.bool(forKey: "enableRestTimerSound")
+        enableHapticFeedback = ud.object(forKey: "enableHapticFeedback") == nil
+            ? true : ud.bool(forKey: "enableHapticFeedback")
+        setCompletionNotificationsEnabled = ud.object(forKey: "setCompletionNotificationsEnabled") == nil
+            ? true : ud.bool(forKey: "setCompletionNotificationsEnabled")
+
+        let inc = ud.double(forKey: "defaultWeightIncrement")
+        defaultWeightIncrement = inc > 0 ? inc : 2.5
+
+        showBodyweightInStats = ud.object(forKey: "showBodyweightInStats") == nil
+            ? true : ud.bool(forKey: "showBodyweightInStats")
+
+        userBodyweight = ud.double(forKey: "userBodyweight")
+
+        let weekDay = ud.integer(forKey: "weekStartDay")
+        weekStartDay = weekDay > 0 ? weekDay : 2   // 1 = Sunday, 2 = Monday
     }
 
     // MARK: Reset
@@ -171,11 +164,24 @@ final class UserSettings {
     static let allKeys: [String] = [
         "weightUnit", "distanceUnit", "appTheme",
         "restTimerDuration", "enableRestTimerSound",
-        "enableHapticFeedback", "defaultWeightIncrement",
+        "enableHapticFeedback", "setCompletionNotificationsEnabled",
+        "defaultWeightIncrement",
         "showBodyweightInStats", "userBodyweight", "weekStartDay"
     ]
 
     func resetAll() {
         Self.allKeys.forEach { UserDefaults.standard.removeObject(forKey: $0) }
+        // Reset in-memory state to defaults
+        weightUnit = .kg
+        distanceUnit = .km
+        appTheme = .system
+        restTimerDuration = 90
+        enableRestTimerSound = true
+        enableHapticFeedback = true
+        setCompletionNotificationsEnabled = true
+        defaultWeightIncrement = 2.5
+        showBodyweightInStats = true
+        userBodyweight = 0
+        weekStartDay = 2
     }
 }

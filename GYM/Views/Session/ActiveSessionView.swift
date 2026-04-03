@@ -16,6 +16,7 @@ struct ActiveSessionView: View {
     @State private var elapsedSeconds = 0
     @State private var timer: Timer?
     @State private var showingFinishConfirm = false
+    @State private var showingPlateCalculator = false
 
     private var timeString: String {
         let h = elapsedSeconds / 3600
@@ -142,12 +143,22 @@ struct ActiveSessionView: View {
                 Button("Cancel") { cancelSession() }
                     .foregroundStyle(.red)
             }
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showingPlateCalculator = true
+                } label: {
+                    Image(systemName: "scalemass.fill")
+                }
+            }
         }
         .sheet(isPresented: $showingAddExercise) {
             ExercisePickerForSession { exercise in
                 addExercise(exercise)
                 showingAddExercise = false
             }
+        }
+        .sheet(isPresented: $showingPlateCalculator) {
+            PlateCalculatorView()
         }
         .confirmationDialog("Finish Workout?", isPresented: $showingFinishConfirm, titleVisibility: .visible) {
             Button("Finish") { finishSession() }
@@ -198,6 +209,8 @@ struct ActiveSessionView: View {
         session.completedAt = Date()
         session.duration = TimeInterval(elapsedSeconds)
         
+        // Reset inactivity reminder (user just worked out)
+        NotificationManager.shared.scheduleInactivityReminder(afterDays: NotificationManager.shared.inactivityReminderDays)
         // Create attendance record
         let record = AttendanceRecord(
             date: session.date,
@@ -330,19 +343,43 @@ private struct SessionExerciseSection: View {
             }
             .foregroundStyle(Color.accentColor)
         } header: {
-            HStack {
-                Text(exerciseName)
-                    .textCase(.none)
-                Spacer()
-                Button(role: .destructive) {
-                    context.delete(sessionExercise)
-                    try? context.save()
-                } label: {
-                    Image(systemName: "trash")
-                        .font(.caption)
-                        .foregroundStyle(.red)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(exerciseName)
+                        .textCase(.none)
+                    Spacer()
+                    Button(role: .destructive) {
+                        context.delete(sessionExercise)
+                        try? context.save()
+                    } label: {
+                        Image(systemName: "trash")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
+
+                // 1RM hint
+                let best1RM = sessionExercise.bestEstimated1RM()
+                if best1RM > 0 {
+                    HStack(spacing: 6) {
+                        Image(systemName: "trophy.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.yellow)
+                        Text(String(format: "Est. 1RM: %.1f %@", best1RM, UserSettings.shared.weightUnit.rawValue))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        if let suggested = sessionExercise.suggestedNextWeight() {
+                            Text("→")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                            Text(String(format: "Next: %.1f %@", suggested, UserSettings.shared.weightUnit.rawValue))
+                                .font(.caption2.bold())
+                                .foregroundStyle(.green)
+                        }
+                    }
+                    .textCase(.none)
+                }
             }
         }
         .animation(.easeInOut(duration: 0.3), value: isResting)
@@ -500,34 +537,56 @@ private struct SetEntryRow: View {
     let onSetDone: (Int, Int) -> Void  // (completedSet, nextSet)
 
     @State private var isDone = false
+    @State private var settings = UserSettings.shared
 
     var body: some View {
         HStack(spacing: 12) {
             // Set number + done indicator
             ZStack {
                 Circle()
-                    .fill(isDone ? Color.green : Color(.systemGray5))
+                    .fill(isDone ? Color.green : setTypeColor(setEntry.setType).opacity(0.15))
                     .frame(width: 28, height: 28)
                 if isDone {
                     Image(systemName: "checkmark")
                         .font(.caption.bold())
                         .foregroundStyle(.white)
                 } else {
-                    Text("\(setEntry.setNumber)")
+                    Text(setEntry.setType == .working ? "\(setEntry.setNumber)" : setEntry.setType.shortName)
                         .font(.caption.bold())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(setTypeColor(setEntry.setType))
                 }
             }
+
+            // Set type menu (long press or tap badge)
+            Menu {
+                ForEach(SetType.allCases, id: \.self) { type in
+                    Button {
+                        setEntry.setType = type
+                        try? context.save()
+                    } label: {
+                        Label(type.displayName, systemImage: type == setEntry.setType ? "checkmark" : "")
+                    }
+                }
+            } label: {
+                Text(setEntry.setType.displayName)
+                    .font(.caption2)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(setTypeColor(setEntry.setType).opacity(0.12))
+                    .foregroundStyle(setTypeColor(setEntry.setType))
+                    .clipShape(Capsule())
+            }
+            .buttonStyle(.plain)
 
             // Weight
             HStack(spacing: 4) {
                 TextField("0", value: $setEntry.weight, format: .number)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
-                    .frame(width: 60)
+                    .frame(width: 54)
                     .textFieldStyle(.roundedBorder)
                     .disabled(isDone)
-                Text(UserSettings.shared.weightUnit.rawValue)
+                Text(settings.weightUnit.rawValue)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -537,7 +596,7 @@ private struct SetEntryRow: View {
                 TextField("0", value: $setEntry.reps, format: .number)
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
-                    .frame(width: 50)
+                    .frame(width: 44)
                     .textFieldStyle(.roundedBorder)
                     .disabled(isDone)
                 Text("reps")
@@ -579,6 +638,15 @@ private struct SetEntryRow: View {
         .onChange(of: setEntry.reps) { _, _ in try? context.save() }
     }
 
+    private func setTypeColor(_ type: SetType) -> Color {
+        switch type {
+        case .warmup:  return .orange
+        case .working: return .blue
+        case .dropset: return .purple
+        case .failure: return .red
+        }
+    }
+
     private func markDone() {
         setEntry.completedAt = Date()
         isDone = true
@@ -588,6 +656,17 @@ private struct SetEntryRow: View {
         if UserSettings.shared.enableHapticFeedback {
             let generator = UINotificationFeedbackGenerator()
             generator.notificationOccurred(.success)
+        }
+
+        // Set-completion notification
+        if UserSettings.shared.setCompletionNotificationsEnabled {
+            NotificationManager.shared.scheduleSetCompletionNotification(
+                setNumber: setEntry.setNumber,
+                exerciseName: exerciseName,
+                reps: setEntry.reps,
+                weight: Double(setEntry.weight),
+                weightUnit: UserSettings.shared.weightUnit.rawValue
+            )
         }
 
         // Trigger rest timer if not last set

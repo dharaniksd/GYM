@@ -11,7 +11,7 @@ enum MediaType: String, Codable {
 final class ExerciseMedia {
     var id: UUID
     var type: MediaType
-    /// For localImage: relative file name inside Documents/GYMMedia/
+    /// For localImage: relative file name inside Documents/FitSyncMedia/
     /// For remoteImage: URL string
     /// For youtubeVideo: videoId string (e.g. "dQw4w9WgXcQ")
     var value: String

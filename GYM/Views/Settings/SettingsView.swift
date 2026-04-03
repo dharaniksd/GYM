@@ -20,6 +20,10 @@ struct SettingsView: View {
         c.minute = UserDefaults.standard.integer(forKey: NotificationManager.reminderMinuteKey)
         return Calendar.current.date(from: c) ?? Date()
     }()
+    // Local mirror of weekdays so the day-picker buttons re-render reliably
+    @State private var selectedDays: [Int] = {
+        (UserDefaults.standard.array(forKey: NotificationManager.reminderDaysKey) as? [Int]) ?? [2, 4, 6]
+    }()
 
     var body: some View {
         Form {
@@ -151,9 +155,11 @@ struct SettingsView: View {
                 }
             }
 
+            // Set completion notification toggle
+            Toggle("Set Completion Alerts", isOn: $settings.setCompletionNotificationsEnabled)
+
             // Workout reminder toggle
-            Toggle("Daily Workout Reminder", isOn: Binding(
-                get: { notifications.reminderEnabled },
+            Toggle("Daily Workout Reminder", isOn: Binding(                get: { notifications.reminderEnabled },
                 set: { enabled in
                     notifications.reminderEnabled = enabled
                     if enabled {
@@ -197,16 +203,18 @@ struct SettingsView: View {
                     let weekdayLabels = ["S", "M", "T", "W", "T", "F", "S"]
                     HStack(spacing: 8) {
                         ForEach(1...7, id: \.self) { day in
-                            let isSelected = notifications.reminderWeekdays.contains(day)
+                            let isSelected = selectedDays.contains(day)
                             Button {
-                                var days = notifications.reminderWeekdays
+                                var days = selectedDays
                                 if isSelected { days.removeAll { $0 == day } }
                                 else { days.append(day) }
-                                notifications.reminderWeekdays = days.sorted()
+                                days = days.sorted()
+                                selectedDays = days
+                                notifications.reminderWeekdays = days
                                 notifications.scheduleWorkoutReminder(
                                     hour: notifications.reminderHour,
                                     minute: notifications.reminderMinute,
-                                    weekdays: notifications.reminderWeekdays
+                                    weekdays: days
                                 )
                             } label: {
                                 Text(weekdayLabels[day - 1])
@@ -222,10 +230,36 @@ struct SettingsView: View {
                 }
                 .padding(.vertical, 4)
             }
+
+            // Weekly summary
+            Toggle("Weekly Summary (Sunday)", isOn: Binding(
+                get: { notifications.weeklySummaryEnabled },
+                set: { enabled in
+                    notifications.weeklySummaryEnabled = enabled
+                    if !enabled { notifications.cancelWeeklySummary() }
+                }
+            ))
+
+            // Inactivity reminder
+            Stepper(value: Binding(
+                get: { notifications.inactivityReminderDays },
+                set: { days in
+                    notifications.inactivityReminderDays = days
+                    notifications.scheduleInactivityReminder(afterDays: days)
+                }
+            ), in: 1...14) {
+                HStack {
+                    Text("Inactivity Reminder")
+                    Spacer()
+                    Text("After \(notifications.inactivityReminderDays) day\(notifications.inactivityReminderDays == 1 ? "" : "s")")
+                        .foregroundStyle(.secondary)
+                }
+            }
+
         } header: {
             Text("Notifications")
         } footer: {
-            Text("You'll be notified when your rest period ends between sets, and can set a daily gym reminder.")
+            Text("Get a congratulatory alert each time you finish a set, receive a nudge when your rest period ends, set a daily gym reminder, get a weekly recap on Sunday, and an inactivity nudge if you go quiet.")
         }
     }
 
@@ -249,6 +283,58 @@ struct SettingsView: View {
 
     private var dataSection: some View {
         Section {
+            NavigationLink {
+                WorkoutAIAnalysisView()
+            } label: {
+                HStack {
+                    Label("AI Coach", systemImage: "brain.head.profile")
+                        .foregroundStyle(.purple)
+                    Spacer()
+                    Text("Insights & Tips")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            NavigationLink {
+                ProgressChartsView()
+            } label: {
+                HStack {
+                    Label("Progress Charts", systemImage: "chart.line.uptrend.xyaxis")
+                        .foregroundStyle(.blue)
+                    Spacer()
+                    Text("1RM, Volume, Streaks")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            NavigationLink {
+                GoalsAndAchievementsView()
+            } label: {
+                HStack {
+                    Label("Goals & Achievements", systemImage: "target")
+                        .foregroundStyle(.orange)
+                    Spacer()
+                    Text("Track & Unlock")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            NavigationLink {
+                PlateCalculatorView()
+            } label: {
+                HStack {
+                    Label("Plate Calculator", systemImage: "scalemass.fill")
+                        .foregroundStyle(.green)
+                    Spacer()
+                    Text("Bar Loading Guide")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
             Button {
                 showExportFormatPicker = true
             } label: {
@@ -274,7 +360,7 @@ struct SettingsView: View {
     private var infoSections: some View {
         Section("Your Data") {
             infoRow(icon: "icloud.fill", color: .blue, title: "iCloud Backup",
-                    detail: "All your workout data is stored locally on this device using SwiftData. If you have iCloud Backup enabled, your GYM data is automatically included in every device backup.")
+                    detail: "All your workout data is stored locally on this device using SwiftData. If you have iCloud Backup enabled, your FitSync data is automatically included in every device backup.")
         }
 
         Section("Storage") {
@@ -284,7 +370,7 @@ struct SettingsView: View {
 
         Section("Privacy") {
             infoRow(icon: "hand.raised.fill", color: .green, title: "Your data stays with you",
-                    detail: "GYM does not collect, transmit, or share any personal data. No account or internet connection is required.")
+                    detail: "FitSync does not collect, transmit, or share any personal data. No account or internet connection is required.")
         }
 
         Section("About") {

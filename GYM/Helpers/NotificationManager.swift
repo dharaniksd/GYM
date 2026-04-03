@@ -1,7 +1,7 @@
 import Foundation
 import UserNotifications
 
-/// Manages all local notifications for the GYM app
+/// Manages all local notifications for the FitSync app
 @Observable
 final class NotificationManager {
     static let shared = NotificationManager()
@@ -60,6 +60,43 @@ final class NotificationManager {
 
     func cancelRestTimerNotification() {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["rest_timer"])
+    }
+
+    // MARK: - Set Completion Notification
+
+    private static let motivationalMessages = [
+        "Keep pushing! 🔥",
+        "Nailed it! 💪",
+        "Beast mode activated! 🦁",
+        "One more down! 🚀",
+        "You're on fire! 🔥",
+        "Crushing it! 💥",
+        "Great work! 🏆",
+        "Stay focused! 🎯"
+    ]
+
+    /// Fire an immediate notification celebrating a completed set.
+    func scheduleSetCompletionNotification(setNumber: Int, exerciseName: String, reps: Int, weight: Double, weightUnit: String) {
+        guard isAuthorized else { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = "Set \(setNumber) Complete! \(Self.motivationalMessages.randomElement() ?? "💪")"
+        let weightStr = weight > 0 ? " @ \(String(format: "%.1g", weight))\(weightUnit)" : ""
+        content.body = "You just smashed \(reps) rep\(reps == 1 ? "" : "s") of \(exerciseName)\(weightStr)!"
+        content.sound = .default
+
+        // Fire with a tiny 0.5 s delay so the haptic and sound don't clash
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 0.5, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: "set_done_\(setNumber)_\(UUID().uuidString)",
+            content: content,
+            trigger: trigger
+        )
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("Failed to schedule set completion notification: \(error.localizedDescription)")
+            }
+        }
     }
 
     // MARK: - Workout Reminder Notification
@@ -137,5 +174,77 @@ final class NotificationManager {
     func reapplyReminderIfNeeded() {
         guard reminderEnabled else { return }
         scheduleWorkoutReminder(hour: reminderHour, minute: reminderMinute, weekdays: reminderWeekdays)
+    }
+
+    // MARK: - Weekly Summary Notification
+
+    /// Schedule a Sunday evening notification with the weekly workout recap
+    func scheduleWeeklySummary(workoutsThisWeek: Int, totalVolumeKg: Double, streakDays: Int) {
+        cancelWeeklySummary()
+        guard isAuthorized else { return }
+
+        var components = DateComponents()
+        components.weekday = 1   // Sunday
+        components.hour = 19
+        components.minute = 0
+
+        let content = UNMutableNotificationContent()
+        content.title = "Your Weekly Recap 📊"
+        content.body = "This week: \(workoutsThisWeek) workout\(workoutsThisWeek == 1 ? "" : "s"), \(Int(totalVolumeKg)) kg lifted, \(streakDays)-day streak. Keep it up!"
+        content.sound = .default
+
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
+        let request = UNNotificationRequest(identifier: "weekly_summary", content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error { print("Weekly summary schedule error: \(error)") }
+        }
+    }
+
+    func cancelWeeklySummary() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["weekly_summary"])
+    }
+
+    // MARK: - Inactivity Reminder
+
+    /// Schedule a notification if the user hasn't logged a workout in `days` days.
+    /// Call this after each workout to reset the inactivity clock.
+    func scheduleInactivityReminder(afterDays days: Int = 3) {
+        cancelInactivityReminder()
+        guard isAuthorized, days > 0 else { return }
+        let seconds = TimeInterval(days * 24 * 3600)
+
+        let content = UNMutableNotificationContent()
+        content.title = "Miss the Gym? 💪"
+        content.body = "It's been \(days) days since your last workout. Time to get back in there!"
+        content.sound = .default
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        let request = UNNotificationRequest(identifier: "inactivity_reminder", content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error { print("Inactivity reminder schedule error: \(error)") }
+        }
+    }
+
+    func cancelInactivityReminder() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["inactivity_reminder"])
+    }
+
+    // MARK: - UserDefaults keys for notification prefs
+
+    static let weeklySummaryEnabledKey  = "weeklySummaryEnabled"
+    static let inactivityReminderDaysKey = "inactivityReminderDays"
+
+    var weeklySummaryEnabled: Bool {
+        get { UserDefaults.standard.object(forKey: Self.weeklySummaryEnabledKey) == nil
+              ? true : UserDefaults.standard.bool(forKey: Self.weeklySummaryEnabledKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.weeklySummaryEnabledKey) }
+    }
+
+    var inactivityReminderDays: Int {
+        get {
+            let v = UserDefaults.standard.integer(forKey: Self.inactivityReminderDaysKey)
+            return v > 0 ? v : 3
+        }
+        set { UserDefaults.standard.set(newValue, forKey: Self.inactivityReminderDaysKey) }
     }
 }

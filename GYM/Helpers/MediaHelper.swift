@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 
 enum MediaHelper {
-    static let mediaDirectoryName = "GYMMedia"
+    static let mediaDirectoryName = "FitSyncMedia"
 
     // MARK: – Directory
 
@@ -21,7 +21,7 @@ enum MediaHelper {
 
     // MARK: – Save
 
-    /// Saves image data to the GYMMedia directory and returns the file name.
+    /// Saves image data to the FitSyncMedia directory and returns the file name.
     @discardableResult
     static func saveImageData(_ data: Data, fileExtension: String = "jpg") -> String? {
         ensureMediaDirectoryExists()

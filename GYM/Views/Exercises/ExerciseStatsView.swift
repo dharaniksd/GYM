@@ -6,6 +6,7 @@ struct ExerciseStatsView: View {
     let exercise: Exercise
     @Query private var personalRecords: [PersonalRecord]
     @Query private var stats: [WorkoutStats]
+    @State private var settings = UserSettings.shared
 
     private var personalRecord: PersonalRecord? {
         personalRecords.first { $0.exerciseId == exercise.id }
@@ -53,7 +54,7 @@ struct ExerciseStatsView: View {
                             Text("Avg Volume (7d)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
-                            Text(String(format: "%.0f %@", avgVolumeLastWeek, UserSettings.shared.weightUnit.rawValue))
+                            Text(String(format: "%.0f %@", avgVolumeLastWeek, settings.weightUnit.rawValue))
                                 .font(.headline)
                         }
                         Spacer()

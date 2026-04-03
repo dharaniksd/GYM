@@ -5,6 +5,8 @@ import SwiftData
 final class SessionExercise {
     var id: UUID
     var order: Int
+    @Attribute var supersetGroupID: String = ""
+    @Attribute var exerciseNotes: String = ""
 
     var session: WorkoutSession?
     var exercise: Exercise?
@@ -12,16 +14,22 @@ final class SessionExercise {
 
     init(
         id: UUID = UUID(),
-        order: Int = 0
+        order: Int = 0,
+        supersetGroupID: String = "",
+        exerciseNotes: String = ""
     ) {
         self.id = id
         self.order = order
+        self.supersetGroupID = supersetGroupID
+        self.exerciseNotes = exerciseNotes
         self.sets = []
     }
 
     var sortedSets: [SetEntry] {
         sets.sorted { $0.setNumber < $1.setNumber }
     }
+
+    var isInSuperset: Bool { !supersetGroupID.isEmpty }
 
     /// Calculates total volume (weight × reps) for this exercise
     func totalVolume() -> Double {
@@ -33,5 +41,23 @@ final class SessionExercise {
     /// Returns max weight for this exercise
     func maxWeight() -> Double {
         sets.map { Double($0.weight) }.max() ?? 0
+    }
+
+    /// Best estimated 1RM across all working sets
+    func bestEstimated1RM() -> Double {
+        sets.filter { $0.setType == .working }
+            .map { $0.estimatedOneRepMax }
+            .max() ?? 0
+    }
+
+    /// Progressive overload suggestion: returns suggested weight for next session
+    func suggestedNextWeight() -> Double? {
+        let workingSets = sets.filter { $0.setType == .working }
+        guard !workingSets.isEmpty else { return nil }
+        let maxW = workingSets.map { $0.weight }.max() ?? 0
+        guard maxW > 0 else { return nil }
+        let avgReps = workingSets.map { $0.reps }.reduce(0, +) / workingSets.count
+        // If avg reps >= target (10), suggest +2.5 kg
+        return avgReps >= 10 ? maxW + 2.5 : maxW
     }
 }

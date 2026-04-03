@@ -176,6 +176,7 @@ private struct EditableExerciseSection: View {
 private struct EditableSetRow: View {
     @Bindable var setEntry: SetEntry
     @Environment(\.modelContext) private var context
+    @State private var settings = UserSettings.shared
 
     var body: some View {
         HStack(spacing: 12) {
@@ -191,7 +192,7 @@ private struct EditableSetRow: View {
                     .multilineTextAlignment(.trailing)
                     .frame(width: 60)
                     .textFieldStyle(.roundedBorder)
-                Text(UserSettings.shared.weightUnit.rawValue)
+                Text(settings.weightUnit.rawValue)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

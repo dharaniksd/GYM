@@ -4,6 +4,7 @@ import SwiftData
 struct SessionDetailView: View {
     let session: WorkoutSession
     @State private var showingEditSheet = false
+    @State private var settings = UserSettings.shared
 
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -71,7 +72,7 @@ struct SessionDetailView: View {
                             HStack {
                                 Text("\(entry.setNumber)").frame(width: 40, alignment: .leading)
                                 Spacer()
-                                Text(String(format: "%.1f %@", entry.weight, UserSettings.shared.weightUnit.rawValue))
+                                Text(String(format: "%.1f %@", entry.weight, settings.weightUnit.rawValue))
                                     .frame(width: 70, alignment: .trailing)
                                 Text("\(entry.reps) reps")
                                     .frame(width: 70, alignment: .trailing)

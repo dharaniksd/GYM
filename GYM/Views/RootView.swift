@@ -5,8 +5,11 @@ enum AppSection: String, Hashable, CaseIterable {
     case templates   = "Templates"
     case history     = "History"
     case exercises   = "Exercises"
-    case attendance  = "Attendance"
+    case attendance  = "Gym Tracker"
     case analytics   = "Analytics"
+    case progress    = "Progress"
+    case goals       = "Goals"
+    case aiCoach     = "AI Coach"
     case settings    = "Settings"
 
     var systemImage: String {
@@ -15,8 +18,11 @@ enum AppSection: String, Hashable, CaseIterable {
         case .templates:   return "square.grid.2x2.fill"
         case .history:     return "calendar"
         case .exercises:   return "figure.strengthtraining.traditional"
-        case .attendance:  return "checkmark.circle.fill"
+        case .attendance:  return "figure.strengthtraining.functional"
         case .analytics:   return "chart.bar.fill"
+        case .progress:    return "chart.line.uptrend.xyaxis"
+        case .goals:       return "target"
+        case .aiCoach:     return "brain.head.profile"
         case .settings:    return "gearshape.fill"
         }
     }
@@ -35,17 +41,22 @@ struct RootView: View {
                     }
                 }
                 Section("Tracking") {
-                    ForEach([AppSection.attendance, .analytics], id: \.self) { section in
+                    ForEach([AppSection.attendance, .analytics, .progress, .goals], id: \.self) { section in
                         Label(section.rawValue, systemImage: section.systemImage)
                             .tag(section)
                     }
+                }
+                Section("Intelligence") {
+                    Label(AppSection.aiCoach.rawValue, systemImage: AppSection.aiCoach.systemImage)
+                        .tag(AppSection.aiCoach)
+                        .foregroundStyle(.purple)
                 }
                 Section {
                     Label(AppSection.settings.rawValue, systemImage: AppSection.settings.systemImage)
                         .tag(AppSection.settings)
                 }
             }
-            .navigationTitle("GYM")
+            .navigationTitle("FitSync")
             .listStyle(.sidebar)
         } detail: {
             NavigationStack {
@@ -67,9 +78,15 @@ struct RootView: View {
         case .exercises:
             ExercisesView()
         case .attendance:
-            AttendanceCalendarView()
+            GymTrackerView()
         case .analytics:
             AdvancedAnalyticsView()
+        case .progress:
+            ProgressChartsView()
+        case .goals:
+            GoalsAndAchievementsView()
+        case .aiCoach:
+            WorkoutAIAnalysisView()
         case .settings:
             SettingsView()
         }

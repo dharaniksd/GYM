@@ -3,14 +3,43 @@ import SwiftData
 
 struct HistoryView: View {
     @Query(sort: \WorkoutSession.date, order: .reverse) private var sessions: [WorkoutSession]
+    @State private var searchText = ""
+    @State private var filterPeriod: HistoryPeriod = .all
 
-    private var groupedSessions: [(key: String, sessions: [WorkoutSession])] {
+    enum HistoryPeriod: String, CaseIterable {
+        case all    = "All Time"
+        case week   = "This Week"
+        case month  = "This Month"
+        case year   = "This Year"
+    }
+
+    private var finishedSessions: [WorkoutSession] {
+        sessions.filter { $0.isFinished }
+    }
+
+    private var filteredSessions: [WorkoutSession] {
+        let cal = Calendar.current
+        let now = Date()
+        let periodFiltered: [WorkoutSession]
+        switch filterPeriod {
+        case .all:   periodFiltered = finishedSessions
+        case .week:  periodFiltered = finishedSessions.filter { cal.isDate($0.date, equalTo: now, toGranularity: .weekOfYear) }
+        case .month: periodFiltered = finishedSessions.filter { cal.isDate($0.date, equalTo: now, toGranularity: .month) }
+        case .year:  periodFiltered = finishedSessions.filter { cal.isDate($0.date, equalTo: now, toGranularity: .year) }
+        }
+        guard !searchText.isEmpty else { return periodFiltered }
+        return periodFiltered.filter {
+            ($0.template?.title ?? "Quick Workout").localizedCaseInsensitiveContains(searchText)
+        }
+    }
+
+    private var groupedSessions: [(key: String, date: Date, sessions: [WorkoutSession])] {
         let cal = Calendar.current
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
 
-        var groups: [String: [WorkoutSession]] = [:]
-        for session in sessions.filter({ $0.isFinished }) {
+        var groups: [String: (date: Date, sessions: [WorkoutSession])] = [:]
+        for session in filteredSessions {
             let key: String
             if cal.isDateInToday(session.date) {
                 key = "Today"
@@ -19,51 +48,176 @@ struct HistoryView: View {
             } else {
                 key = formatter.string(from: session.date)
             }
-            groups[key, default: []].append(session)
+            let existing = groups[key]
+            groups[key] = (date: existing?.date ?? session.date, sessions: (existing?.sessions ?? []) + [session])
         }
+        return groups.sorted { $0.value.date > $1.value.date }
+                     .map { (key: $0.key, date: $0.value.date, sessions: $0.value.sessions) }
+    }
 
-        // Sort by date descending
-        let sorted = groups.sorted { lhs, rhs in
-            let lhsDate = lhs.value.first?.date ?? Date.distantPast
-            let rhsDate = rhs.value.first?.date ?? Date.distantPast
-            return lhsDate > rhsDate
-        }
-        return sorted.map { (key: $0.key, sessions: $0.value) }
+    // Summary stats
+    private var totalWorkouts: Int  { finishedSessions.count }
+    private var totalSets: Int      { finishedSessions.reduce(0) { $0 + $1.sessionExercises.reduce(0) { $0 + $1.sets.count } } }
+    private var totalDurationMins: Int {
+        Int(finishedSessions.reduce(0) { $0 + $1.duration } / 60)
     }
 
     var body: some View {
-        Group {
-            if groupedSessions.isEmpty {
-                ContentUnavailableView(
-                    "No Workouts Yet",
-                    systemImage: "calendar.badge.exclamationmark",
-                    description: Text("Complete a workout to see it here.")
-                )
-            } else {
-                List {
-                    ForEach(groupedSessions, id: \.key) { group in
-                        Section(group.key) {
-                            ForEach(group.sessions) { session in
-                                NavigationLink(value: session) {
-                                    HistorySessionRow(session: session)
-                                }
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    summaryHeader
+                    periodFilterBar
+                    if groupedSessions.isEmpty {
+                        emptyState
+                    } else {
+                        sessionGroups
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 28)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("History")
+            .navigationBarTitleDisplayMode(.large)
+            .searchable(text: $searchText, prompt: "Search workouts")
+            .navigationDestination(for: WorkoutSession.self) { session in
+                SessionDetailView(session: session)
+            }
+        }
+    }
+
+    // MARK: Summary Header
+
+    private var summaryHeader: some View {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+            HistoryStatCard(value: "\(totalWorkouts)",    label: "Workouts", icon: "checkmark.circle.fill", color: .blue)
+            HistoryStatCard(value: "\(totalSets)",        label: "Total Sets", icon: "flame.fill",         color: .orange)
+            HistoryStatCard(value: durationDisplay,      label: "Total Time", icon: "clock.fill",          color: .green)
+        }
+    }
+
+    private var durationDisplay: String {
+        if totalDurationMins >= 60 {
+            return "\(totalDurationMins / 60)h\(totalDurationMins % 60 > 0 ? " \(totalDurationMins % 60)m" : "")"
+        }
+        return "\(totalDurationMins)m"
+    }
+
+    // MARK: Period Filter Bar
+
+    private var periodFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(HistoryPeriod.allCases, id: \.self) { period in
+                    Button {
+                        withAnimation { filterPeriod = period }
+                    } label: {
+                        Text(period.rawValue)
+                            .font(.subheadline.bold())
+                            .foregroundStyle(filterPeriod == period ? .white : .primary)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .background(
+                                filterPeriod == period ? Color.accentColor : Color(.secondarySystemGroupedBackground),
+                                in: Capsule()
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    // MARK: Empty State
+
+    private var emptyState: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "calendar.badge.exclamationmark")
+                .font(.system(size: 48))
+                .foregroundStyle(.tertiary)
+            Text("No Workouts Found")
+                .font(.title3.bold())
+            Text("Complete a workout to see it here.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .padding(36)
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: Session Groups
+
+    private var sessionGroups: some View {
+        VStack(spacing: 20) {
+            ForEach(groupedSessions, id: \.key) { group in
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text(group.key)
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("\(group.sessions.count) session\(group.sessions.count == 1 ? "" : "s")")
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.leading, 4)
+
+                    VStack(spacing: 0) {
+                        ForEach(Array(group.sessions.enumerated()), id: \.element.id) { idx, session in
+                            NavigationLink(value: session) {
+                                HistorySessionCard(session: session)
+                            }
+                            .buttonStyle(.plain)
+
+                            if idx < group.sessions.count - 1 {
+                                Divider().padding(.leading, 56)
                             }
                         }
                     }
+                    .background(Color(.secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
-                .listStyle(.insetGrouped)
             }
-        }
-        .navigationTitle("History")
-        .navigationDestination(for: WorkoutSession.self) { session in
-            SessionDetailView(session: session)
         }
     }
 }
 
-// MARK: – Row
+// MARK: - History Stat Card
 
-private struct HistorySessionRow: View {
+private struct HistoryStatCard: View {
+    let value: String
+    let label: String
+    let icon: String
+    let color: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: icon)
+                .font(.subheadline)
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(value)
+                    .font(.title3.bold())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Text(label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+// MARK: - History Session Card
+
+private struct HistorySessionCard: View {
     let session: WorkoutSession
 
     private static let timeFormatter: DateFormatter = {
@@ -72,40 +226,68 @@ private struct HistorySessionRow: View {
         return f
     }()
 
+    private var durationText: String {
+        guard session.duration > 0 else { return "" }
+        let m = Int(session.duration) / 60
+        let h = m / 60
+        return h > 0 ? "\(h)h \(m % 60)m" : "\(m)m"
+    }
+
+    private var setsCount: Int {
+        session.sessionExercises.reduce(0) { $0 + $1.sets.count }
+    }
+
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(session.template?.title ?? "Quick Workout")
-                    .font(.headline)
-                HStack(spacing: 4) {
-                    Text(Self.timeFormatter.string(from: session.date))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        HStack(spacing: 14) {
+            // Colored dot
+            ZStack {
+                Circle()
+                    .fill(Color.accentColor.opacity(0.12))
+                    .frame(width: 40, height: 40)
+                Image(systemName: "figure.strengthtraining.traditional")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.accentColor)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(session.template?.title ?? "Quick Workout")
+                        .font(.subheadline.bold())
                     if session.isEditable {
-                        Text("• Editable")
-                            .font(.caption2)
+                        Text("Editable")
+                            .font(.caption2.bold())
                             .foregroundStyle(.blue)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(Color.blue.opacity(0.1), in: Capsule())
+                    }
+                }
+                HStack(spacing: 10) {
+                    Label(Self.timeFormatter.string(from: session.date), systemImage: "clock")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Label("\(session.sessionExercises.count) ex", systemImage: "dumbbell.fill")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if setsCount > 0 {
+                        Label("\(setsCount) sets", systemImage: "checkmark.circle")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    if !durationText.isEmpty {
+                        Label(durationText, systemImage: "timer")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
-            Spacer()
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("\(session.sessionExercises.count) exercises")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                if session.duration > 0 {
-                    Text(durationString(session.duration))
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                }
-            }
-        }
-        .padding(.vertical, 2)
-    }
 
-    private func durationString(_ seconds: TimeInterval) -> String {
-        let m = Int(seconds) / 60
-        let s = Int(seconds) % 60
-        return String(format: "%d:%02d", m, s)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption.bold())
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 }

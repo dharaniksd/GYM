@@ -54,7 +54,7 @@ class HealthKitManager: NSObject, ObservableObject {
         guard isAuthorized else { return }
         
         let metadata: [String: Any] = [
-            HKMetadataKeyWorkoutBrandName: "GYM Tracker",
+            HKMetadataKeyWorkoutBrandName: "FitSync",
             "exerciseCount": exerciseCount,
             "totalVolume": totalVolume
         ]

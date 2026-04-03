@@ -149,7 +149,7 @@ final class WorkoutDataExporter {
     private static func tempFileURL(extension ext: String) -> URL {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd_HHmmss"
-        let name = "GYM_Export_\(formatter.string(from: Date())).\(ext)"
+        let name = "FitSync_Export_\(formatter.string(from: Date())).\(ext)"
         return FileManager.default.temporaryDirectory.appendingPathComponent(name)
     }
 

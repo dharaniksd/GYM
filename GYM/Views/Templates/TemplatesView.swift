@@ -5,90 +5,139 @@ struct TemplatesView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \WorkoutTemplate.createdAt, order: .reverse) private var templates: [WorkoutTemplate]
     @State private var showingAdd = false
-    @State private var showingStartSession = false
     @State private var selectedTemplate: WorkoutTemplate?
     @State private var navigateToSession = false
     @State private var activeSession: WorkoutSession?
     @State private var showingImport = false
-    @State private var isEditing = false
     @State private var shareItems: [Any] = []
     @State private var showingShare = false
+    @State private var searchText = ""
+
+    private var filtered: [WorkoutTemplate] {
+        searchText.isEmpty ? templates : templates.filter {
+            $0.title.localizedCaseInsensitiveContains(searchText) ||
+            $0.notes.localizedCaseInsensitiveContains(searchText)
+        }
+    }
 
     var body: some View {
-        List {
-            ForEach(templates) { template in
-                if isEditing {
-                    TemplateRowView(template: template)
-                } else {
-                    NavigationLink(value: template) {
-                        TemplateRowView(template: template)
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    if templates.isEmpty {
+                        emptyState
+                    } else {
+                        templateGrid
                     }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        Button(role: .destructive) {
-                            context.delete(template)
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
-                    .swipeActions(edge: .leading) {
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 28)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Templates")
+            .navigationBarTitleDisplayMode(.large)
+            .searchable(text: $searchText, prompt: "Search templates")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Menu {
                         Button {
-                            startWorkout(from: template)
+                            exportTemplates()
                         } label: {
-                            Label("Start", systemImage: "play.fill")
+                            Label("Export", systemImage: "square.and.arrow.up")
                         }
-                        .tint(.green)
-                    }
-                }
-            }
-            .onMove { from, to in
-                // Visual reorder only — order persisted via createdAt sort
-                var reordered = templates
-                reordered.move(fromOffsets: from, toOffset: to)
-            }
-        }
-        .environment(\.editMode, .constant(isEditing ? .active : .inactive))
-        .listStyle(.insetGrouped)
-        .navigationTitle("Templates")
-        .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button(isEditing ? "Done" : "Reorder") {
-                    withAnimation { isEditing.toggle() }
-                }
-            }
-            ToolbarItem(placement: .primaryAction) {
-                HStack {
-                    Button {
-                        exportTemplates()
+                        Button {
+                            showingImport = true
+                        } label: {
+                            Label("Import", systemImage: "square.and.arrow.down")
+                        }
                     } label: {
-                        Image(systemName: "square.and.arrow.up")
+                        Image(systemName: "ellipsis.circle")
                     }
-                    Button { showingImport = true } label: {
-                        Image(systemName: "square.and.arrow.down")
-                    }
-                    Button { showingAdd = true } label: {
-                        Image(systemName: "plus")
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingAdd = true
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
                     }
                 }
             }
+            .navigationDestination(for: WorkoutTemplate.self) { template in
+                TemplateDetailView(template: template)
+            }
+            .navigationDestination(isPresented: $navigateToSession) {
+                if let s = activeSession { ActiveSessionView(session: s) }
+            }
+            .sheet(isPresented: $showingAdd) {
+                AddEditTemplateView(template: nil)
+            }
+            .sheet(isPresented: $showingImport) {
+                ImportPlanView()
+            }
+            .sheet(isPresented: $showingShare) {
+                ShareSheet(items: shareItems)
+            }
         }
-        .navigationDestination(for: WorkoutTemplate.self) { template in
-            TemplateDetailView(template: template)
+    }
+
+    // MARK: - Empty State
+
+    private var emptyState: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "square.grid.2x2")
+                .font(.system(size: 52))
+                .foregroundStyle(.tertiary)
+            Text("No Templates Yet")
+                .font(.title3.bold())
+            Text("Create a template to quickly start your favourite workouts.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button {
+                showingAdd = true
+            } label: {
+                Label("Create Template", systemImage: "plus")
+                    .font(.subheadline.bold())
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+            }
+            .buttonStyle(.borderedProminent)
         }
-        .navigationDestination(isPresented: $navigateToSession) {
-            if let s = activeSession { ActiveSessionView(session: s) }
-        }
-        .sheet(isPresented: $showingAdd) {
-            AddEditTemplateView(template: nil)
-        }
-        .sheet(isPresented: $showingImport) {
-            ImportPlanView()
-        }
-        .sheet(isPresented: $showingShare) {
-            ShareSheet(items: shareItems)
+        .padding(32)
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Template Grid
+
+    private var templateGrid: some View {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
+            ForEach(filtered) { template in
+                NavigationLink(value: template) {
+                    TemplateCard(template: template) {
+                        startWorkout(from: template)
+                    }
+                }
+                .buttonStyle(.plain)
+                .contextMenu {
+                    Button {
+                        startWorkout(from: template)
+                    } label: {
+                        Label("Start Workout", systemImage: "play.fill")
+                    }
+                    Divider()
+                    Button(role: .destructive) {
+                        context.delete(template)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
+            }
         }
     }
 
     // MARK: - Export
+
     private func exportTemplates() {
         let text = templates.map { t in
             let exercises = t.sortedItems.compactMap { item -> String? in
@@ -97,7 +146,7 @@ struct TemplatesView: View {
             }.joined(separator: "\n")
             return "📋 \(t.title)\n\(t.notes.isEmpty ? "" : "  Notes: \(t.notes)\n")\(exercises)"
         }.joined(separator: "\n\n")
-        let export = "GYM Templates Export\n\(Date().formatted())\n\n\(text)"
+        let export = "FitSync Templates Export\n\(Date().formatted())\n\n\(text)"
         shareItems = [export]
         showingShare = true
     }
@@ -125,7 +174,94 @@ struct TemplatesView: View {
     }
 }
 
-// MARK: – Template row
+// MARK: - Template Card
+
+private struct TemplateCard: View {
+    let template: WorkoutTemplate
+    let onStart: () -> Void
+
+    private let cardColors: [Color] = [.blue, .purple, .orange, .green, .cyan, .pink, .indigo]
+    private var accentColor: Color {
+        cardColors[abs(template.title.hashValue) % cardColors.count]
+    }
+    private var muscleGroups: [String] {
+        Array(Set(template.sortedItems.compactMap { $0.exercise?.primaryMuscle }.filter { !$0.isEmpty })).prefix(3).map { $0 }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // Icon area
+            HStack(alignment: .top) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(accentColor.opacity(0.15))
+                        .frame(width: 42, height: 42)
+                    Image(systemName: "square.grid.2x2.fill")
+                        .font(.headline)
+                        .foregroundStyle(accentColor)
+                }
+                Spacer()
+                Button(action: onStart) {
+                    Image(systemName: "play.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(accentColor)
+                }
+                .buttonStyle(.plain)
+            }
+
+            // Name & notes
+            VStack(alignment: .leading, spacing: 3) {
+                Text(template.title)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                if !template.notes.isEmpty {
+                    Text(template.notes)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            // Footer
+            VStack(alignment: .leading, spacing: 6) {
+                if !muscleGroups.isEmpty {
+                    HStack(spacing: 4) {
+                        ForEach(muscleGroups, id: \.self) { muscle in
+                            Text(muscle)
+                                .font(.system(size: 9, weight: .semibold))
+                                .foregroundStyle(accentColor)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 2)
+                                .background(accentColor.opacity(0.12), in: Capsule())
+                                .lineLimit(1)
+                        }
+                    }
+                }
+                HStack(spacing: 4) {
+                    Image(systemName: "dumbbell.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Text("\(template.items.count) exercises")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+        .background(Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(Color(.systemFill), lineWidth: 0.5)
+        )
+    }
+}
+
+// MARK: – Template row (kept for compatibility)
 
 struct TemplateRowView: View {
     let template: WorkoutTemplate
@@ -155,47 +291,112 @@ struct TemplateDetailView: View {
     @State private var activeSession: WorkoutSession?
     @State private var navigateToSession = false
 
-    var body: some View {
-        List {
-            if !template.notes.isEmpty {
-                Section {
-                    Text(template.notes)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
+    private let cardColors: [Color] = [.blue, .purple, .orange, .green, .cyan, .pink, .indigo]
+    private var accentColor: Color {
+        cardColors[abs(template.title.hashValue) % cardColors.count]
+    }
 
-            Section("Exercises (\(template.items.count))") {
-                ForEach(template.sortedItems) { item in
-                    if let ex = item.exercise {
-                        HStack {
-                            Image(systemName: "figure.strengthtraining.traditional")
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                // Header card
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(accentColor.opacity(0.15))
+                                .frame(width: 52, height: 52)
+                            Image(systemName: "square.grid.2x2.fill")
+                                .font(.title2)
+                                .foregroundStyle(accentColor)
+                        }
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(template.title)
+                                .font(.title3.bold())
+                            Text("\(template.items.count) exercises")
+                                .font(.subheadline)
                                 .foregroundStyle(.secondary)
-                                .frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(ex.name).font(.body)
-                                Text("\(item.defaultSets) sets × \(item.defaultReps) reps")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                        }
+                    }
+                    if !template.notes.isEmpty {
+                        Text(template.notes)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    Button {
+                        startWorkout()
+                    } label: {
+                        Label("Start Workout", systemImage: "play.fill")
+                            .font(.subheadline.bold())
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(accentColor)
+                    .controlSize(.large)
+                }
+                .padding(16)
+                .background(Color(.secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+                // Exercises
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Label("Exercises", systemImage: "dumbbell.fill")
+                            .font(.headline)
+                        Spacer()
+                        Text("\(template.items.count)")
+                            .font(.caption.bold())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(accentColor, in: Capsule())
+                    }
+                    VStack(spacing: 0) {
+                        ForEach(Array(template.sortedItems.enumerated()), id: \.element.id) { idx, item in
+                            if let ex = item.exercise {
+                                HStack(spacing: 12) {
+                                    Text("\(idx + 1)")
+                                        .font(.caption.bold())
+                                        .foregroundStyle(.white)
+                                        .frame(width: 26, height: 26)
+                                        .background(accentColor.opacity(0.7), in: Circle())
+
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(ex.name)
+                                            .font(.subheadline.bold())
+                                        Text("\(item.defaultSets) sets × \(item.defaultReps) reps")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if !ex.primaryMuscle.isEmpty {
+                                        Text(ex.primaryMuscle)
+                                            .font(.caption2.bold())
+                                            .foregroundStyle(accentColor)
+                                            .padding(.horizontal, 7)
+                                            .padding(.vertical, 3)
+                                            .background(accentColor.opacity(0.12), in: Capsule())
+                                    }
+                                }
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 11)
+
+                                if idx < template.sortedItems.count - 1 {
+                                    Divider().padding(.leading, 52)
+                                }
                             }
                         }
                     }
                 }
+                .padding(16)
+                .background(Color(.secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
-
-            Section {
-                Button {
-                    startWorkout()
-                } label: {
-                    Label("Start Workout", systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 28)
         }
-        .listStyle(.insetGrouped)
+        .background(Color(.systemGroupedBackground))
         .navigationTitle(template.title)
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
@@ -222,7 +423,7 @@ struct TemplateDetailView: View {
             se.exercise = exercise
             context.insert(se)
             guard item.defaultSets > 0 else { continue }
-                for i in 1...item.defaultSets {
+            for i in 1...item.defaultSets {
                 let entry = SetEntry(setNumber: i, reps: item.defaultReps, weight: 0)
                 entry.sessionExercise = se
                 context.insert(entry)

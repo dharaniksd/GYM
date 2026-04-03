@@ -7,7 +7,6 @@ struct ExercisesView: View {
     @State private var searchText = ""
     @State private var showingAddExercise = false
     @State private var selectedMuscle: String = "All"
-    @State private var isEditing = false
     @State private var shareItems: [Any] = []
     @State private var showingShare = false
     @State private var showingImport = false
@@ -23,110 +22,332 @@ struct ExercisesView: View {
             let matchesSearch = searchText.isEmpty
                 || ex.name.localizedCaseInsensitiveContains(searchText)
                 || ex.primaryMuscle.localizedCaseInsensitiveContains(searchText)
+                || ex.equipment.localizedCaseInsensitiveContains(searchText)
             return matchesMuscle && matchesSearch
         }
     }
 
-    var body: some View {
-        List {
-            if !isEditing && muscles.count > 2 {
-                Section {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(muscles, id: \.self) { muscle in
-                                FilterChip(title: muscle, isSelected: selectedMuscle == muscle) {
-                                    selectedMuscle = muscle
-                                }
-                            }
-                        }
-                        .padding(.horizontal, 4)
-                    }
-                }
-                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
-            }
+    private var grouped: [(key: String, exercises: [Exercise])] {
+        var groups: [String: [Exercise]] = [:]
+        for ex in filtered {
+            let key = ex.primaryMuscle.isEmpty ? "Other" : ex.primaryMuscle
+            groups[key, default: []].append(ex)
+        }
+        return groups.sorted { $0.key < $1.key }
+                     .map { (key: $0.key, exercises: $0.value) }
+    }
 
-            ForEach(isEditing ? exercises : filtered) { exercise in
-                if isEditing {
-                    ExerciseRowView(exercise: exercise)
-                } else {
-                    NavigationLink(value: exercise) {
-                        ExerciseRowView(exercise: exercise)
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    statsBar
+                    if muscles.count > 2 { muscleFilterBar }
+                    if filtered.isEmpty {
+                        emptyState
+                    } else {
+                        exerciseList
                     }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        if exercise.isUserCreated {
-                            Button(role: .destructive) {
-                                context.delete(exercise)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 28)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Exercises")
+            .navigationBarTitleDisplayMode(.large)
+            .searchable(text: $searchText, prompt: "Search exercises")
+            .navigationDestination(for: Exercise.self) { exercise in
+                ExerciseDetailView(exercise: exercise)
+            }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Menu {
+                        Button {
+                            exportExercises()
+                        } label: {
+                            Label("Export", systemImage: "square.and.arrow.up")
                         }
+                        Button {
+                            showingImport = true
+                        } label: {
+                            Label("Import", systemImage: "square.and.arrow.down")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
                     }
                 }
-            }
-            .onMove { from, to in
-                // SwiftData @Query is sorted; reorder is visual only in edit mode
-                var reordered = exercises
-                reordered.move(fromOffsets: from, toOffset: to)
-                // Persist custom sort order is not supported in current schema;
-                // reorder just reflects the session until next sort query runs.
-            }
-        }
-        .environment(\.editMode, .constant(isEditing ? .active : .inactive))
-        .listStyle(.insetGrouped)
-        .navigationTitle("The Fit Forge")
-        .searchable(text: $searchText, prompt: "Search exercises")
-        .navigationDestination(for: Exercise.self) { exercise in
-            ExerciseDetailView(exercise: exercise)
-        }
-        .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button(isEditing ? "Done" : "Reorder") {
-                    withAnimation { isEditing.toggle() }
-                }
-            }
-            ToolbarItem(placement: .primaryAction) {
-                HStack {
-                    Button {
-                        exportExercises()
-                    } label: {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                    Button {
-                        showingImport = true
-                    } label: {
-                        Image(systemName: "square.and.arrow.down")
-                    }
+                ToolbarItem(placement: .primaryAction) {
                     Button {
                         showingAddExercise = true
                     } label: {
-                        Image(systemName: "plus")
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
                     }
                 }
             }
-        }
-        .sheet(isPresented: $showingAddExercise) {
-            AddEditExerciseView(exercise: nil)
-        }
-        .sheet(isPresented: $showingImport) {
-            ImportExercisesView()
-        }
-        .sheet(isPresented: $showingShare) {
-            ShareSheet(items: shareItems)
+            .sheet(isPresented: $showingAddExercise) {
+                AddEditExerciseView(exercise: nil)
+            }
+            .sheet(isPresented: $showingImport) {
+                ImportExercisesView()
+            }
+            .sheet(isPresented: $showingShare) {
+                ShareSheet(items: shareItems)
+            }
         }
     }
 
-    // MARK: - Export
+    // MARK: Stats Bar
+
+    private var statsBar: some View {
+        HStack(spacing: 10) {
+            ExerciseStatPill(value: "\(exercises.count)",
+                             label: "Total",
+                             icon: "dumbbell.fill",
+                             color: .blue)
+            ExerciseStatPill(value: "\(exercises.filter { $0.isUserCreated }.count)",
+                             label: "Custom",
+                             icon: "person.fill",
+                             color: .purple)
+            ExerciseStatPill(value: "\(muscles.count - 1)",
+                             label: "Muscle Groups",
+                             icon: "figure.arms.open",
+                             color: .green)
+        }
+    }
+
+    // MARK: Muscle Filter Bar
+
+    private var muscleFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(muscles, id: \.self) { muscle in
+                    Button {
+                        withAnimation { selectedMuscle = muscle }
+                    } label: {
+                        HStack(spacing: 5) {
+                            if muscle != "All" {
+                                Circle()
+                                    .fill(muscleColor(muscle))
+                                    .frame(width: 6, height: 6)
+                            }
+                            Text(muscle)
+                                .font(.subheadline.bold())
+                        }
+                        .foregroundStyle(selectedMuscle == muscle ? .white : .primary)
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 7)
+                        .background(
+                            selectedMuscle == muscle
+                            ? (muscle == "All" ? Color.accentColor : muscleColor(muscle))
+                            : Color(.secondarySystemGroupedBackground),
+                            in: Capsule()
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    // MARK: Empty State
+
+    private var emptyState: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "dumbbell")
+                .font(.system(size: 48))
+                .foregroundStyle(.tertiary)
+            Text("No Exercises Found")
+                .font(.title3.bold())
+            if !searchText.isEmpty || selectedMuscle != "All" {
+                Text("Try adjusting your search or filter.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                Button {
+                    showingAddExercise = true
+                } label: {
+                    Label("Add Exercise", systemImage: "plus")
+                        .font(.subheadline.bold())
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(36)
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: Exercise List
+
+    private var exerciseList: some View {
+        VStack(spacing: 20) {
+            let sections = selectedMuscle == "All" ? grouped : [(key: selectedMuscle, exercises: filtered)]
+            ForEach(sections, id: \.key) { section in
+                VStack(alignment: .leading, spacing: 10) {
+                    if selectedMuscle == "All" {
+                        HStack {
+                            HStack(spacing: 6) {
+                                Circle()
+                                    .fill(muscleColor(section.key))
+                                    .frame(width: 8, height: 8)
+                                Text(section.key)
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text("\(section.exercises.count)")
+                                .font(.caption.bold())
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2)
+                                .background(muscleColor(section.key), in: Capsule())
+                        }
+                        .padding(.leading, 4)
+                    }
+
+                    VStack(spacing: 0) {
+                        ForEach(Array(section.exercises.enumerated()), id: \.element.id) { idx, exercise in
+                            NavigationLink(value: exercise) {
+                                ModernExerciseRow(exercise: exercise, muscleColor: muscleColor(exercise.primaryMuscle))
+                            }
+                            .buttonStyle(.plain)
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                if exercise.isUserCreated {
+                                    Button(role: .destructive) {
+                                        context.delete(exercise)
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                            }
+
+                            if idx < section.exercises.count - 1 {
+                                Divider().padding(.leading, 64)
+                            }
+                        }
+                    }
+                    .background(Color(.secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+            }
+        }
+    }
+
+    // MARK: - Helpers
+
+    private func muscleColor(_ muscle: String) -> Color {
+        let colors: [Color] = [.blue, .green, .orange, .purple, .red, .cyan, .pink, .indigo, .mint, .yellow]
+        guard !muscle.isEmpty else { return .gray }
+        return colors[abs(muscle.hashValue) % colors.count]
+    }
+
     private func exportExercises() {
         let list = filtered.map { ex in
             "• \(ex.name) [\(ex.primaryMuscle)] – \(ex.equipment)\n  \(ex.instructions)"
         }.joined(separator: "\n\n")
-        let text = "The Fit Forge - Exercises Export\n\(Date().formatted())\n\n\(list)"
+        let text = "FitSync Exercises Export\n\(Date().formatted())\n\n\(list)"
         shareItems = [text]
         showingShare = true
     }
 }
 
-// MARK: – Filter chip
+// MARK: - Exercise Stat Pill
+
+private struct ExerciseStatPill: View {
+    let value: String
+    let label: String
+    let icon: String
+    let color: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: icon)
+                .font(.subheadline)
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(value)
+                    .font(.title3.bold())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Text(label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+// MARK: - Modern Exercise Row
+
+private struct ModernExerciseRow: View {
+    let exercise: Exercise
+    let muscleColor: Color
+
+    var body: some View {
+        HStack(spacing: 12) {
+            // Thumbnail / icon
+            Group {
+                if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
+                    ExerciseThumbnailView(media: first)
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(muscleColor.opacity(0.12))
+                        Image(systemName: "figure.strengthtraining.traditional")
+                            .font(.headline)
+                            .foregroundStyle(muscleColor)
+                    }
+                    .frame(width: 48, height: 48)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(exercise.name)
+                        .font(.subheadline.bold())
+                    if exercise.isUserCreated {
+                        Image(systemName: "person.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.purple)
+                    }
+                }
+                HStack(spacing: 6) {
+                    if !exercise.primaryMuscle.isEmpty {
+                        Text(exercise.primaryMuscle)
+                            .font(.caption.bold())
+                            .foregroundStyle(muscleColor)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(muscleColor.opacity(0.1), in: Capsule())
+                    }
+                    if !exercise.equipment.isEmpty {
+                        Text(exercise.equipment)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption.bold())
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+}
+
+// MARK: – Filter chip (kept for compatibility)
 
 private struct FilterChip: View {
     let title: String
@@ -149,14 +370,13 @@ private struct FilterChip: View {
     }
 }
 
-// MARK: – Exercise row
+// MARK: – Exercise row (public, used by templates picker)
 
 struct ExerciseRowView: View {
     let exercise: Exercise
 
     var body: some View {
         HStack(spacing: 12) {
-            // Thumbnail
             Group {
                 if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
                     ExerciseThumbnailView(media: first)
