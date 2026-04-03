@@ -23,12 +23,26 @@ final class Exercise {
         createdAt: Date = Date()
     ) {
         self.id = id
-        self.name = name
-        self.primaryMuscle = primaryMuscle
-        self.equipment = equipment
-        self.instructions = instructions
+        self.name = name.trimmingCharacters(in: .whitespaces)
+        self.primaryMuscle = primaryMuscle.trimmingCharacters(in: .whitespaces)
+        self.equipment = equipment.trimmingCharacters(in: .whitespaces)
+        self.instructions = instructions.trimmingCharacters(in: .whitespaces)
         self.isUserCreated = isUserCreated
         self.createdAt = createdAt
         self.media = []
+    }
+
+    /// Validates that the exercise has required fields
+    func isValid() -> Bool {
+        !name.isEmpty
+    }
+
+    /// Returns validation errors if any
+    func validationErrors() -> [String] {
+        var errors: [String] = []
+        if name.isEmpty {
+            errors.append("Exercise name is required")
+        }
+        return errors
     }
 }

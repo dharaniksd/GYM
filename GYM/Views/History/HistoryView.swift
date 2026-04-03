@@ -77,9 +77,16 @@ private struct HistorySessionRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.template?.title ?? "Quick Workout")
                     .font(.headline)
-                Text(Self.timeFormatter.string(from: session.date))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(Self.timeFormatter.string(from: session.date))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    if session.isEditable {
+                        Text("• Editable")
+                            .font(.caption2)
+                            .foregroundStyle(.blue)
+                    }
+                }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {

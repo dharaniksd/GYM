@@ -9,36 +9,65 @@ struct TemplatesView: View {
     @State private var selectedTemplate: WorkoutTemplate?
     @State private var navigateToSession = false
     @State private var activeSession: WorkoutSession?
+    @State private var showingImport = false
+    @State private var isEditing = false
+    @State private var shareItems: [Any] = []
+    @State private var showingShare = false
 
     var body: some View {
         List {
             ForEach(templates) { template in
-                NavigationLink(value: template) {
+                if isEditing {
                     TemplateRowView(template: template)
-                }
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) {
-                        context.delete(template)
-                    } label: {
-                        Label("Delete", systemImage: "trash")
+                } else {
+                    NavigationLink(value: template) {
+                        TemplateRowView(template: template)
                     }
-                }
-                .swipeActions(edge: .leading) {
-                    Button {
-                        startWorkout(from: template)
-                    } label: {
-                        Label("Start", systemImage: "play.fill")
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) {
+                            context.delete(template)
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
                     }
-                    .tint(.green)
+                    .swipeActions(edge: .leading) {
+                        Button {
+                            startWorkout(from: template)
+                        } label: {
+                            Label("Start", systemImage: "play.fill")
+                        }
+                        .tint(.green)
+                    }
                 }
             }
+            .onMove { from, to in
+                // Visual reorder only — order persisted via createdAt sort
+                var reordered = templates
+                reordered.move(fromOffsets: from, toOffset: to)
+            }
         }
+        .environment(\.editMode, .constant(isEditing ? .active : .inactive))
         .listStyle(.insetGrouped)
         .navigationTitle("Templates")
         .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(isEditing ? "Done" : "Reorder") {
+                    withAnimation { isEditing.toggle() }
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
-                Button { showingAdd = true } label: {
-                    Image(systemName: "plus")
+                HStack {
+                    Button {
+                        exportTemplates()
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    Button { showingImport = true } label: {
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                    Button { showingAdd = true } label: {
+                        Image(systemName: "plus")
+                    }
                 }
             }
         }
@@ -51,6 +80,26 @@ struct TemplatesView: View {
         .sheet(isPresented: $showingAdd) {
             AddEditTemplateView(template: nil)
         }
+        .sheet(isPresented: $showingImport) {
+            ImportPlanView()
+        }
+        .sheet(isPresented: $showingShare) {
+            ShareSheet(items: shareItems)
+        }
+    }
+
+    // MARK: - Export
+    private func exportTemplates() {
+        let text = templates.map { t in
+            let exercises = t.sortedItems.compactMap { item -> String? in
+                guard let ex = item.exercise else { return nil }
+                return "  - \(ex.name): \(item.defaultSets) sets × \(item.defaultReps) reps"
+            }.joined(separator: "\n")
+            return "📋 \(t.title)\n\(t.notes.isEmpty ? "" : "  Notes: \(t.notes)\n")\(exercises)"
+        }.joined(separator: "\n\n")
+        let export = "GYM Templates Export\n\(Date().formatted())\n\n\(text)"
+        shareItems = [export]
+        showingShare = true
     }
 
     private func startWorkout(from template: WorkoutTemplate) {
@@ -64,7 +113,7 @@ struct TemplatesView: View {
             se.exercise = exercise
             context.insert(se)
             guard item.defaultSets > 0 else { continue }
-                for i in 1...item.defaultSets {
+            for i in 1...item.defaultSets {
                 let entry = SetEntry(setNumber: i, reps: item.defaultReps, weight: 0)
                 entry.sessionExercise = se
                 context.insert(entry)

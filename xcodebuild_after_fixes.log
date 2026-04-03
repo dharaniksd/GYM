@@ -1,0 +1,460 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme GYM -configuration Debug -sdk iphonesimulator -destination id=5FE15D1C-4BE0-4C57-9DD8-BCB32FB1EFC0 clean build
+
+Build settings from command line:
+    SDKROOT = iphonesimulator26.4
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+** CLEAN SUCCEEDED **
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'GYM' in project 'GYM' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview Content/Preview Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 80b262175c56460529bcc041d62bfd3c
+Build description path: /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/XCBuildData/80b262175c56460529bcc041d62bfd3c.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk /Users/dharaniks/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM-362d9e8d4ae8b8430d29ec5d951deebf-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM-362d9e8d4ae8b8430d29ec5d951deebf-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator
+    cd /Users/dharaniks/Documents/workspace/ios/GYM/GYM.xcodeproj
+    builtin-create-build-directory /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-project-headers.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-project-headers.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-generated-files.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-generated-files.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/empty-GYM.plist (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/empty-GYM.plist
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-own-target-headers.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_const_extract_protocols.json (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftConstValuesFileList (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.LinkFileList (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.LinkFileList
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-OutputFileMap.json (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyStaticMetadataFileList (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyMetadataFileList (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-target-headers.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-non-framework-target-headers.hmap (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibPath-normal-arm64.txt (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibInstallName-normal-arm64.txt (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/Entitlements-Simulated.plist (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    write-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /bin/mkdir -p /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app
+
+ValidateDevelopmentAssets /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-validate-development-assets --validate YES_ERROR /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content
+
+ProcessProductPackaging "" /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "YZP837D2JN.com.gym.workouttracker";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent.der (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /usr/bin/derq query -f xml -i /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent.der --raw
+
+Ld /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/__preview.dylib normal (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -install_name @rpath/GYM.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/__preview.dylib
+
+GenerateAssetSymbols /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content/Preview\ Assets.xcassets (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content/Preview\ Assets.xcassets --compile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_dependencies --output-partial-info-plist /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.gym.workouttracker --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/thinned (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /bin/mkdir -p /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/thinned
+
+MkDir /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/unthinned (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /bin/mkdir -p /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/unthinned
+
+CompileAssetCatalogVariant thinned /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content/Preview\ Assets.xcassets (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content/Preview\ Assets.xcassets --compile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone16,1 --filter-for-device-os-version 26.4 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.document.warnings */
+/Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets:./AccentColor.colorset/[universal][][][][][][]: warning: AccentColor references a system color named systemBlue for platform Universal, but the catalog is building for iOS. The color may appear differently at runtime.
+/Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets:./AccentColor.colorset/[universal][][][][][][]: warning: Unable to find Universal system color named: systemBlue, older systems will not see the expected value
+/* com.apple.actool.compilation-results */
+/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist_thinned
+/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver GYM normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GYM -Onone @/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_const_extract_protocols.json -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-generated-files.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-own-target-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-target-headers.hmap -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-project-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources-normal/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-Swift.h -working-directory /Users/dharaniks/Documents/workspace/ios/GYM -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ ExerciseDetailView.swift,\ AddEditExerciseView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/ExerciseDetailView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/AddEditExerciseView.swift (in target 'GYM' from project 'GYM')
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/ExerciseDetailView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/AddEditExerciseView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ TemplatesView.swift,\ ActiveSessionView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Templates/TemplatesView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Session/ActiveSessionView.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Templates/TemplatesView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Session/ActiveSessionView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ SessionExercise.swift,\ SetEntry.swift,\ RootView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/SessionExercise.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/SetEntry.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/RootView.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/SessionExercise.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/SetEntry.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/RootView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ TodayView.swift,\ ExercisesView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Today/TodayView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/ExercisesView.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Today/TodayView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Exercises/ExercisesView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ MediaHelper.swift,\ ImportManager.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/MediaHelper.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/ImportManager.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/MediaHelper.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/ImportManager.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+/Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/ImportManager.swift:112:9: warning: no calls to throwing functions occur within 'try' expression
+        try await MainActor.run {
+        ^
+
+SwiftCompile normal arm64 Compiling\ WorkoutTemplate.swift,\ TemplateItem.swift,\ WorkoutSession.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/WorkoutTemplate.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/TemplateItem.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/WorkoutSession.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/WorkoutTemplate.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/TemplateItem.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/WorkoutSession.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ SeedData.swift,\ GeneratedAssetSymbols.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/SeedData.swift /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/SeedData.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ HistoryView.swift,\ SessionDetailView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/History/HistoryView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/History/SessionDetailView.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/History/HistoryView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/History/SessionDetailView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ GYMApp.swift,\ Exercise.swift,\ ExerciseMedia.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/GYMApp.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/Exercise.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/ExerciseMedia.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/GYMApp.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/Exercise.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Models/ExerciseMedia.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ GYM (in target 'GYM' from project 'GYM')
+
+EmitSwiftModule normal arm64 (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 Compiling\ ImportPlanView.swift,\ YouTubeWebView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Templates/ImportPlanView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/WebView/YouTubeWebView.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Templates/ImportPlanView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/WebView/YouTubeWebView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+LinkAssetCatalog /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Assets.xcassets /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Preview\ Content/Preview\ Assets.xcassets (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-linkAssetCatalog --thinned /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/thinned --thinned-dependencies /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist_unthinned --output /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app --plist-output /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Assets.car (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SeedData.swift, GeneratedAssetSymbols.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 Compiling\ SettingsView.swift,\ YouTubeHelper.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Settings/SettingsView.swift /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/YouTubeHelper.swift (in target 'GYM' from project 'GYM')
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Views/Settings/SettingsView.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+SwiftCompile normal arm64 /Users/dharaniks/Documents/workspace/ios/GYM/GYM/Helpers/YouTubeHelper.swift (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+
+ProcessInfoPlistFile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Info.plist /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/empty-GYM.plist (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-infoPlistUtility /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/empty-GYM.plist -producttype com.apple.product-type.application -genpkginfo /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/assetcatalog_generated_info.plist -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling MediaHelper.swift, ImportManager.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkoutTemplate.swift, TemplateItem.swift, WorkoutSession.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GYMApp.swift, Exercise.swift, ExerciseMedia.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SessionExercise.swift, SetEntry.swift, RootView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling HistoryView.swift, SessionDetailView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ImportPlanView.swift, YouTubeWebView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for GYM (in target 'GYM' from project 'GYM')
+
+SwiftDriver\ Compilation\ Requirements GYM normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GYM -Onone @/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_const_extract_protocols.json -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-generated-files.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-own-target-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-target-headers.hmap -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-project-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources-normal/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-Swift.h -working-directory /Users/dharaniks/Documents/workspace/ios/GYM -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsView.swift, YouTubeHelper.swift (in target 'GYM' from project 'GYM')
+
+SwiftMergeGeneratedHeaders /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GYM-Swift.h /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-Swift.h (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-swiftHeaderTool -arch arm64 /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-Swift.h -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/GYM-Swift.h
+
+Copy /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftdoc (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftdoc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftsourceinfo (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftsourceinfo /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.abi.json (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.abi.json /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriverJobDiscovery normal arm64 Compiling TodayView.swift, ExercisesView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TemplatesView.swift, ActiveSessionView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ExerciseDetailView.swift, AddEditExerciseView.swift (in target 'GYM' from project 'GYM')
+
+SwiftDriver\ Compilation GYM normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GYM -Onone @/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_const_extract_protocols.json -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-generated-files.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-own-target-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-all-target-headers.hmap -Xcc -iquote -Xcc /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-project-headers.hmap -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources-normal/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources/arm64 -Xcc -I/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-Swift.h -working-directory /Users/dharaniks/Documents/workspace/ios/GYM -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib normal (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -filelist /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.LinkFileList -install_name @rpath/GYM.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.swiftmodule @/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-ExecutorLinkFileList-normal-arm64.txt (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    construct-stub-executor-link-file-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'GYM' from project 'GYM')
+
+Ld /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM normal (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -F/Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.app-Simulated.xcent.der /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM
+
+CopySwiftLibs /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib --scan-folder /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Frameworks --scan-folder /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/PlugIns --scan-folder /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/SystemExtensions --scan-folder /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name GYM --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk --xcode-version 17E192 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.gym.workouttracker --output /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM --dependency-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM_dependency_info.dat --stringsdata-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftFileList --metadata-file-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyMetadataFileList --static-metadata-file-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyStaticMetadataFileList --swift-const-vals-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/Objects-normal/arm64/GYM.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-04-02 13:06:19.304 appintentsmetadataprocessor[19422:87354] Starting appintentsmetadataprocessor export
+2026-04-02 13:06:19.308 appintentsmetadataprocessor[19422:87354] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Info.plist --temp-dir-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/ssu --bundle-id com.gym.workouttracker --product-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app --extracted-metadata-path /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Metadata.appintents --metadata-file-list /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Intermediates.noindex/GYM.build/Debug-iphonesimulator/GYM.build/GYM.DependencyMetadataFileList --source-file /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/Info.plist --archive-ssu-assets
+2026-04-02 13:06:19.326 appintentsnltrainingprocessor[19423:87355] Parsing options for appintentsnltrainingprocessor
+2026-04-02 13:06:19.326 appintentsnltrainingprocessor[19423:87355] Starting AppIntents SSU YAML Generation
+2026-04-02 13:06:19.329 appintentsnltrainingprocessor[19423:87355] No AppShortcuts found - Skipping.
+
+CodeSign /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/GYM.debug.dylib
+
+CodeSign /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/__preview.dylib (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app/__preview.dylib
+
+CodeSign /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app
+
+RegisterExecutionPolicyException /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-RegisterExecutionPolicyException /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app
+
+Validate /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    builtin-validationUtility /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app (in target 'GYM' from project 'GYM')
+    cd /Users/dharaniks/Documents/workspace/ios/GYM
+    /usr/bin/touch -c /Users/dharaniks/Library/Developer/Xcode/DerivedData/GYM-bleffueoazlbergexfedwezuxvsu/Build/Products/Debug-iphonesimulator/GYM.app
+
+** BUILD SUCCEEDED **
+

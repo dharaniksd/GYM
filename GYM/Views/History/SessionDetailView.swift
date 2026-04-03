@@ -3,6 +3,7 @@ import SwiftData
 
 struct SessionDetailView: View {
     let session: WorkoutSession
+    @State private var showingEditSheet = false
 
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -13,6 +14,29 @@ struct SessionDetailView: View {
 
     var body: some View {
         List {
+            // Edit window banner
+            if session.isEditable, let remaining = session.editTimeRemaining {
+                Section {
+                    HStack {
+                        Image(systemName: "pencil.circle.fill")
+                            .foregroundStyle(.blue)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Editing available")
+                                .font(.subheadline.weight(.medium))
+                            Text(remaining)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button("Edit") {
+                            showingEditSheet = true
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                    }
+                }
+            }
+
             Section {
                 LabeledContent("Date", value: Self.dateFormatter.string(from: session.date))
                 if let template = session.template {
@@ -47,7 +71,7 @@ struct SessionDetailView: View {
                             HStack {
                                 Text("\(entry.setNumber)").frame(width: 40, alignment: .leading)
                                 Spacer()
-                                Text(String(format: "%.1f kg", entry.weight))
+                                Text(String(format: "%.1f %@", entry.weight, UserSettings.shared.weightUnit.rawValue))
                                     .frame(width: 70, alignment: .trailing)
                                 Text("\(entry.reps) reps")
                                     .frame(width: 70, alignment: .trailing)
@@ -61,6 +85,22 @@ struct SessionDetailView: View {
         .listStyle(.insetGrouped)
         .navigationTitle(session.template?.title ?? "Workout")
         .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            if session.isEditable {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingEditSheet = true
+                    } label: {
+                        Label("Edit", systemImage: "pencil")
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showingEditSheet) {
+            NavigationStack {
+                EditCompletedSessionView(session: session)
+            }
+        }
     }
 
     private func durationString(_ seconds: TimeInterval) -> String {

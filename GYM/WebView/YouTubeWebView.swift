@@ -1,91 +1,115 @@
 import SwiftUI
-import WebKit
+import SafariServices
 
-// MARK: – UIViewRepresentable wrapper
+// MARK: – YouTube Thumbnail + In-App Safari Player
 
-struct YouTubeWebView: UIViewRepresentable {
-    let videoId: String
-    @Binding var didFailLoad: Bool
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    func makeUIView(context: Context) -> WKWebView {
-        let config = WKWebViewConfiguration()
-        config.allowsInlineMediaPlayback = true
-        config.mediaTypesRequiringUserActionForPlayback = []
-
-        let webView = WKWebView(frame: .zero, configuration: config)
-        webView.scrollView.isScrollEnabled = false
-        webView.isOpaque = false
-        webView.backgroundColor = .clear
-        webView.navigationDelegate = context.coordinator
-        return webView
-    }
-
-    func updateUIView(_ uiView: WKWebView, context: Context) {
-        guard let url = YouTubeHelper.embedURL(for: videoId) else { return }
-        let request = URLRequest(url: url)
-        uiView.load(request)
-    }
-
-    // MARK: Coordinator
-
-    class Coordinator: NSObject, WKNavigationDelegate {
-        var parent: YouTubeWebView
-        init(_ parent: YouTubeWebView) { self.parent = parent }
-
-        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-            parent.didFailLoad = true
-        }
-
-        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            parent.didFailLoad = true
-        }
-    }
-}
-
-// MARK: – Higher-level container with fallback
-
+/// Shows a YouTube video thumbnail with a play button.
+/// Tapping opens the video in an in-app Safari browser (SFSafariViewController),
+/// which avoids YouTube embed errors 150/152/153 that occur in WKWebView.
 struct YouTubePlayerView: View {
     let videoId: String
-    @State private var didFail = false
+
+    @State private var showSafari = false
+    @State private var thumbnailFailed = false
+
+    private var thumbnailURL: URL? {
+        // mqdefault = 320x180, hqdefault = 480x360, sddefault = 640x480
+        URL(string: "https://img.youtube.com/vi/\(videoId)/hqdefault.jpg")
+    }
+
+    private var watchURL: URL? {
+        YouTubeHelper.watchURL(for: videoId)
+    }
 
     var body: some View {
-        if didFail {
-            fallbackView
-        } else {
-            YouTubeWebView(videoId: videoId, didFailLoad: $didFail)
-                .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(Color(.systemFill), lineWidth: 1)
-                )
+        Button {
+            showSafari = true
+        } label: {
+            ZStack {
+                // Thumbnail
+                if let thumbnailURL, !thumbnailFailed {
+                    AsyncImage(url: thumbnailURL) { phase in
+                        switch phase {
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(16/9, contentMode: .fill)
+                        case .failure:
+                            placeholderView
+                                .onAppear { thumbnailFailed = true }
+                        case .empty:
+                            ProgressView()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 200)
+                                .background(Color(.secondarySystemGroupedBackground))
+                        @unknown default:
+                            placeholderView
+                        }
+                    }
+                } else {
+                    placeholderView
+                }
+
+                // Play button overlay
+                Circle()
+                    .fill(.red)
+                    .frame(width: 60, height: 60)
+                    .overlay(
+                        Image(systemName: "play.fill")
+                            .font(.title2)
+                            .foregroundColor(.white)
+                            .offset(x: 2)
+                    )
+                    .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
+            }
+        }
+        .buttonStyle(.plain)
+        .frame(height: 200)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color(.systemFill), lineWidth: 1)
+        )
+        .fullScreenCover(isPresented: $showSafari) {
+            if let url = watchURL {
+                SafariView(url: url)
+                    .ignoresSafeArea()
+            }
         }
     }
 
     @ViewBuilder
-    private var fallbackView: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "play.rectangle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(.secondary)
-            Text("Video unavailable in-app")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            HStack(spacing: 16) {
-                if let watchURL = YouTubeHelper.watchURL(for: videoId) {
-                    Link(destination: watchURL) {
-                        Label("Open in YouTube", systemImage: "arrow.up.right.square")
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                }
+    private var placeholderView: some View {
+        ZStack {
+            Color(.secondarySystemGroupedBackground)
+            VStack(spacing: 8) {
+                Image(systemName: "play.rectangle.fill")
+                    .font(.system(size: 36))
+                    .foregroundStyle(.secondary)
+                Text("Watch on YouTube")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity)
-        .frame(height: 220)
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .frame(height: 200)
     }
+}
+
+// MARK: – SFSafariViewController wrapper
+
+struct SafariView: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        let config = SFSafariViewController.Configuration()
+        config.entersReaderIfAvailable = false
+        config.barCollapsingEnabled = true
+
+        let safari = SFSafariViewController(url: url, configuration: config)
+        safari.preferredControlTintColor = .systemBlue
+        safari.dismissButtonStyle = .close
+        return safari
+    }
+
+    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }

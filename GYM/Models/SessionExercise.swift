@@ -22,4 +22,16 @@ final class SessionExercise {
     var sortedSets: [SetEntry] {
         sets.sorted { $0.setNumber < $1.setNumber }
     }
+
+    /// Calculates total volume (weight × reps) for this exercise
+    func totalVolume() -> Double {
+        sets.reduce(0) { acc, set in
+            acc + (Double(set.weight) * Double(set.reps))
+        }
+    }
+
+    /// Returns max weight for this exercise
+    func maxWeight() -> Double {
+        sets.map { Double($0.weight) }.max() ?? 0
+    }
 }

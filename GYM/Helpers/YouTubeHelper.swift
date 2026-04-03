@@ -41,11 +41,6 @@ enum YouTubeHelper {
         return nil
     }
 
-    /// Returns the privacy-enhanced embed URL for a given video ID.
-    static func embedURL(for videoId: String) -> URL? {
-        URL(string: "https://www.youtube-nocookie.com/embed/\(videoId)?playsinline=1")
-    }
-
     /// Returns the standard YouTube watch URL for a given video ID.
     static func watchURL(for videoId: String) -> URL? {
         URL(string: "https://www.youtube.com/watch?v=\(videoId)")

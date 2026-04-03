@@ -4,8 +4,7 @@ import SwiftData
 @MainActor
 enum SeedData {
     static func insertIfNeeded(into context: ModelContext) {
-        let descriptor = FetchDescriptor<Exercise>()
-        guard (try? context.fetchCount(descriptor)) == 0 else { return }
+        // Backfill mode: do not early-return when data exists.
 
         let exercises: [(name: String, muscle: String, equipment: String, instructions: String, videoId: String, imageURL: String)] = [
             (
@@ -88,44 +87,180 @@ enum SeedData {
                 "kwG2ipFRgfo",
                 "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"
             ),
+            // --- Additional exercises: full user-provided list ---
+            ("Incline Bench Press", "Chest", "Barbell/Dumbbell", "Press on an incline bench to target upper chest. Use a barbell or dumbbells for 3 sets of 8-12 reps.", "8iPEnn-ltC8", "https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=800"),
+            ("Decline Bench Press", "Chest", "Barbell/Dumbbell", "Press on a decline bench to target lower chest. Use controlled reps.", "LfyQBUKR8SE", "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800"),
+            ("Cable Fly", "Chest", "Cable", "Stand between two cable stacks and bring handles together in front of your chest, keeping a slight bend in the elbows.", "JUDTGZh4rhg", "https://images.unsplash.com/photo-1598575468023-85b93d837b41?w=800"),
+            ("Push-ups", "Chest", "Bodyweight", "Hands slightly wider than shoulder-width; lower chest to the floor and press back up.", "UIcct-7b6oE", "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800"),
+            ("Pec Deck Machine", "Chest", "Machine", "Sit upright and bring machine arms together, focusing on chest contraction.", "3jYo5cMU3d4", "https://images.unsplash.com/photo-1596357395104-ba989e72b5ec?w=800"),
+
+            ("Pull-ups", "Back", "Bodyweight", "Use an overhand grip and pull your chin over the bar; lower slowly.", "eGo4IYlbE5g", "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800"),
+            ("Bent Over Row", "Back", "Barbell", "Hinge at hips, keep back flat, row the barbell to your lower chest/upper abs.", "FWJR5Ve8bnQ", "https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=800"),
+            ("Seated Cable Row", "Back", "Cable", "Sit and pull the handle to your abdomen while squeezing shoulder blades together.", "UCXxvVItLoM", "https://images.unsplash.com/photo-1534368786749-b63e05c92717?w=800"),
+            ("T-Bar Row", "Back", "Barbell/Machine", "Row with a neutral grip using a T-bar station, focusing on mid-back contraction.", "TyLoy3n_a10", "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800"),
+            ("One-arm Dumbbell Row", "Back", "Dumbbell", "Support one knee and hand on a bench; row a dumbbell to your hip with the other hand.", "roCP6wCXPqo", "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=800"),
+            ("Hyperextensions", "Back", "Bodyweight/Machine", "Use a hyperextension bench to extend and flex the lower back with control.", "k6LyPhGRV-o", "https://images.unsplash.com/photo-1544033527-b192f19eb40b?w=800"),
+
+            ("Arnold Press", "Shoulders", "Dumbbell", "Rotate dumbbells from palm-facing-you at chin to palms-forward overhead for full shoulder activation.", "Tux8PGVa9wQ", "https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=800"),
+            ("Rear Delt Fly", "Shoulders", "Dumbbell/Machine", "Bend over and raise arms out to the side focusing on rear delts.", "KoRDmXocJII", "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800"),
+            ("Face Pull", "Shoulders", "Cable", "Pull rope toward upper chest with elbows high to work rear delts and external rotators.", "0Po47vvj9g4", "https://images.unsplash.com/photo-1598575468023-85b93d837b41?w=800"),
+            ("Upright Row", "Shoulders", "Barbell/Dumbbell", "Lift barbell or dumbbells to chest height with hands close together to target traps and shoulders.", "amCU-ziHITM", "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"),
+
+            ("Dumbbell Curl", "Biceps", "Dumbbell", "Curl dumbbells with controlled motion; can be alternating or both at once.", "XE_pHwbst04", "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800"),
+            ("Concentration Curl", "Biceps", "Dumbbell", "Seated single-arm curl focused on peak contraction with elbow braced on inner thigh.", "0AUGkch3tzc", "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"),
+            ("Preacher Curl", "Biceps", "Barbell/Dumbbell", "Use a preacher bench to isolate the biceps and prevent swinging.", "vngli9UR6Hw", "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=800"),
+            ("Cable Curl", "Biceps", "Cable", "Use a cable machine for constant tension throughout the curl.", "NFzTWp2qpiE", "https://images.unsplash.com/photo-1598575468023-85b93d837b41?w=800"),
+            ("Incline Dumbbell Curl", "Biceps", "Dumbbell", "Curl on an incline bench to increase stretch on the long head of the biceps.", "DCe8f6vMe9A", "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800"),
+
+            ("Skull Crushers", "Triceps", "Barbell/Dumbbell", "Lie on a bench and lower the weight toward your forehead by bending at the elbows, then extend back up.", "S0fmDR60X-o", "https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800"),
+            ("Overhead Triceps Extension", "Triceps", "Dumbbell/Cable", "Extend weight overhead with elbows pointed forward to target long head of triceps.", "Fwl0T1_giQ0", "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800"),
+            ("Close-Grip Bench Press", "Triceps", "Barbell", "Use a narrower grip on bench press to emphasize triceps.", "vEUyEOVn3yM", "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"),
+            ("Kickbacks", "Triceps", "Dumbbell/Cable", "Hinge at hips and extend elbow to drive weight back, isolating triceps.", "6SS6K3lAwZ8", "https://images.unsplash.com/photo-1581009137042-c552e485697a?w=800"),
+
+            ("Squats", "Quads", "Barbell/Bodyweight", "Squat with a full range of motion to load the quads and glutes. Keep chest up and knees tracking toes.", "ultWKEGEagU", "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800"),
+            ("Leg Extension", "Quads", "Machine", "Use leg extension machine to isolate quad muscles.", "swZQC689o9U", "https://images.unsplash.com/photo-1596357395104-ba989e72b5ec?w=800"),
+            ("Bulgarian Split Squat", "Quads/Glutes", "Dumbbell/Bodyweight", "Rear foot elevated on a bench; squat down on front leg for unilateral strength.", "SkNsa3eBwLA", "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800"),
+            ("Good Mornings", "Hamstrings", "Barbell", "Hinge at the hips with a barbell on your back to stretch and strengthen hamstrings and lower back.", "f23vXjoG2e8", "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"),
+            ("Hip Thrust", "Glutes", "Barbell/Bodyweight", "Drive hips up from a seated position with shoulders on a bench to target glutes.", "xDmFkJxPzeM", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+            ("Glute Bridge", "Glutes", "Bodyweight/Barbell", "Lie on back and drive hips up, squeezing the glutes at the top.", "OUgsJ8-Vi0E", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+            ("Cable Kickbacks", "Glutes", "Cable", "Attach an ankle strap and kick leg back to target glutes.", "aN5L1aSmFzc", "https://images.unsplash.com/photo-1598575468023-85b93d837b41?w=800"),
+            ("Standing Calf Raise", "Calves", "Machine/Bodyweight", "Raise heels up while standing to target the gastrocnemius.", "YMBKLiP_gSg", "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800"),
+            ("Seated Calf Raise", "Calves", "Machine", "Seated calf raises target the soleus muscle under seated resistance.", "BxfKOyI8sUg", "https://images.unsplash.com/photo-1596357395104-ba989e72b5ec?w=800"),
+
+            ("Crunches", "Core", "Bodyweight", "Lie on your back and curl your chest toward your knees focusing on core contraction.", "MKmrqcoCZ-M", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+            ("Hanging Leg Raise", "Core", "Bodyweight", "Hang from a bar and raise legs toward chest to target lower abs.", "Pr1ieGZ5atk", "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800"),
+            ("Mountain Climbers", "Core/Cardio", "Bodyweight", "Perform alternating knee drives toward chest in a plank position for core and cardio.", "cnyTQDSE884", "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800"),
+            ("Ab Wheel Rollout", "Core", "Bodyweight/Equipment", "Use an ab wheel to roll forward and back while keeping a braced core.", "rqiTPdK1c_I", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+
+            ("Elliptical", "Cardio", "Cardio Machine", "Use an elliptical trainer for low-impact cardio sessions.", "MnIpbFsiIcw", "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800"),
+            ("Rowing Machine", "Cardio", "Cardio Machine", "Use a rowing machine for a full-body cardio workout.", "4zWu1yuJ0_g", "https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?w=800"),
+            ("Stair Climber", "Cardio", "Cardio Machine", "Use stair-climber for high-intensity lower body cardio.", "VCPp1DRoQ50", "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800"),
+            ("Skipping Rope", "Cardio", "Bodyweight", "Jump rope for short high-intensity intervals.", "u3zgKRFc0qs", "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"),
+
+            ("Burpees", "Full Body", "Bodyweight", "A full-body conditioning move combining squat, plank, and jump for conditioning.", "dZgVxmf6jkA", "https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=800"),
+            ("Kettlebell Swings", "Full Body", "Kettlebell", "Swing a kettlebell with hip hinge for power and posterior chain conditioning.", "YSxHifyI6s8", "https://images.unsplash.com/photo-1517344884509-a0c97ec11bcc?w=800"),
+            ("Battle Ropes", "Full Body", "Ropes", "Use heavy ropes for conditioning waves and slams.", "a4vjV1LEHiE", "https://images.unsplash.com/photo-1520948013839-62020f374478?w=800"),
+            ("Farmer's Walk", "Full Body", "Weights", "Carry heavy weights at your sides and walk for time or distance to train grip and conditioning.", "Fkzk_RqlYig", "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800"),
+            ("Box Jumps", "Plyometric", "Box", "Jump onto a sturdy box with soft landing to train power.", "hxldG9FX4j8", "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=800"),
+            ("Sled Push", "Full Body", "Sled", "Push a loaded sled for short distance repeats to build strength and conditioning.", "aA5EGQjG1k4", "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800"),
+
+            // --- Exercises used by Day 1–5 templates ---
+            ("Chest Fly", "Chest", "Dumbbell/Cable", "Lie on a flat bench with dumbbells or use cables. Open arms wide with a slight bend in elbows, then squeeze arms together over your chest.", "QENKPHhQVi4", "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800"),
+            ("Dips", "Triceps", "Bodyweight", "Support yourself on parallel bars. Lower your body by bending elbows until your upper arms are parallel to the floor, then push back up.", "GcUDt7nxKTM", "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=800"),
+            ("Lat Pulldown", "Back", "Cable", "Sit at a lat pulldown machine and pull the bar down to your upper chest, squeezing your lats, then return slowly.", "SALxEARiMkw", "https://images.unsplash.com/photo-1534368786749-b63e05c92717?w=800"),
+            ("Seated Row", "Back", "Cable", "Sit at a cable row station, pull the handle to your abdomen while squeezing shoulder blades together, then return with control.", "UCXxvVItLoM", "https://images.unsplash.com/photo-1534368786749-b63e05c92717?w=800"),
+            ("Hammer Curl", "Biceps", "Dumbbell", "Hold dumbbells with a neutral (palms facing each other) grip and curl them to shoulder height, then lower with control.", "BRVDS6HVR9Q", "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800"),
+            ("Treadmill (Cardio)", "Cardio", "Cardio Machine", "Walk, jog, or run on a treadmill for 20–30 minutes at a moderate-to-vigorous pace.", "9k2FYM93xWc", "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800"),
+            ("Cycling (Cardio)", "Cardio", "Cardio Machine", "Cycle on a stationary bike for 10 minutes at moderate intensity.", "Ry7t3LDKC0M", "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800"),
+            ("Plank", "Core", "Bodyweight", "Hold a forearm or straight-arm plank position, keeping your body in a straight line from head to heels.", "6LqqeBtFn9M", "https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=800"),
+            ("Leg Raises", "Core", "Bodyweight", "Lie on your back and raise your legs to 90° without bending your knees, then lower slowly without touching the floor.", "Pr1ieGZ5atk", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+            ("Russian Twist", "Core", "Bodyweight", "Sit with knees bent and lean back slightly. Rotate your torso side to side, optionally holding a weight.", "wkD8rjdDKBY", "https://images.unsplash.com/photo-1544033527-b192f19eb40b?w=800"),
+            ("Leg Press", "Quads", "Machine", "Sit in a leg press machine and push the platform away by extending your legs, then return with control.", "IZxyjW7MPJQ", "https://images.unsplash.com/photo-1596357395104-ba989e72b5ec?w=800"),
+            ("Lunges", "Quads/Glutes", "Dumbbell/Bodyweight", "Step forward and lower your back knee toward the floor, keeping your front knee over your ankle, then push back up.", "QOVaHwm-Q6U", "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800"),
+            ("Leg Curl", "Hamstrings", "Machine", "Lie face down on a leg curl machine and curl your heels toward your glutes, then lower with control.", "1Tq3QdYUuHs", "https://images.unsplash.com/photo-1596357395104-ba989e72b5ec?w=800"),
+            ("Calf Raises", "Calves", "Machine/Bodyweight", "Stand on a raised surface and raise your heels as high as possible, then lower below the platform level.", "BxfKOyI8sUg", "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800"),
+            ("Lateral Raise", "Shoulders", "Dumbbell", "Stand with dumbbells at your sides. Raise arms out to the sides until parallel with the floor, then lower slowly.", "3VcKaXpzqRo", "https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=800"),
+            ("Front Raise", "Shoulders", "Dumbbell", "Stand with dumbbells in front of your thighs. Raise one or both arms straight in front to shoulder height, then lower.", "gzDFmJCFrvY", "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800"),
+            ("Shrugs", "Traps", "Barbell/Dumbbell", "Hold a barbell or dumbbells at your sides and shrug your shoulders straight up toward your ears, then lower.", "cJRVVxmytaM", "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800"),
+            ("Bicycle Crunch", "Core", "Bodyweight", "Lie on your back, bring opposite elbow to opposite knee in a pedaling motion while extending the other leg.", "9FGilxCbdz8", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"),
+
+            // --- Cardio / Plyometric / Sports exercises ---
+            ("Walking", "Cardio", "Bodyweight", "Walk at a normal or brisk pace for 20–45 minutes. Great for active recovery and steady-state fat burn.", "3Hobt4Pb4iA", "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800"),
+            ("Jogging", "Cardio", "Bodyweight", "Jog at a moderate pace for 15–30 minutes. Keep a conversational pace for aerobic conditioning.", "brFHyOtTwH4", "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800"),
+            ("Running", "Cardio", "Bodyweight", "Run at a vigorous pace for 10–30 minutes to improve cardiovascular endurance and burn calories.", "_kGESn8ArrU", "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800"),
+            ("Stationary Bike", "Cardio", "Cardio Machine", "Pedal on an upright or recumbent stationary bike at moderate-to-high intensity for 15–30 minutes.", "Ry7t3LDKC0M", "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800"),
+            ("Jump Squats", "Plyometric", "Bodyweight", "Squat down and explode upward into a jump. Land softly and immediately go into the next rep for power and conditioning.", "XOTO2qWRy9U", "https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=800"),
+            ("High Knees", "Cardio", "Bodyweight", "Run in place driving your knees up to hip level as fast as possible. Great for warm-ups and HIIT circuits.", "d9kQK5Ds0wo", "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800"),
+            ("Jump Lunges", "Plyometric", "Bodyweight", "Lunge forward, then jump and switch legs mid-air, landing in a lunge on the opposite side. Builds explosive leg power.", "QOVaHwm-Q6U", "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=800"),
+            ("Sprint Intervals", "Cardio", "Bodyweight", "Alternate between all-out sprints (20–30 sec) and walking recovery (60 sec). Very effective for fat loss in less time.", "_kGESn8ArrU", "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800"),
+            ("Swimming", "Cardio", "Bodyweight", "Swim laps using freestyle, backstroke, or breaststroke for a full-body, low-impact cardio workout.", "gh5-CbMSBLk", "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800"),
+            ("Sled Pull", "Full Body", "Sled", "Attach a rope to a loaded sled and pull it toward you hand over hand, or walk backward while pulling. Builds total-body strength.", "aA5EGQjG1k4", "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800"),
+            ("Football (Soccer)", "Cardio/Sports", "Bodyweight", "Play football/soccer for an intense cardio session combining sprinting, agility, and endurance.", "ug7GIFXVq4s", "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800"),
+            ("Basketball", "Cardio/Sports", "Bodyweight", "Play basketball for a high-intensity workout involving jumping, sprinting, and lateral movement.", "wMBq3B5yqNA", "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800"),
+            ("Badminton", "Cardio/Sports", "Bodyweight", "Play badminton for agility, reflexes, and moderate-intensity cardio with quick directional changes.", "0LKFsOLR7yU", "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800"),
+            ("Tennis", "Cardio/Sports", "Bodyweight", "Play tennis for a full-body cardio workout combining sprints, lateral movement, and upper-body power.", "B2ariSf-WJ4", "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=800")
         ]
 
+        // Build a lookup so we can upsert instead of inserting duplicates.
+        let existingExercises = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
+        var byName: [String: Exercise] = Dictionary(uniqueKeysWithValues: existingExercises.map { ($0.name.lowercased(), $0) })
+
         for ex in exercises {
-            let exercise = Exercise(
-                name: ex.name,
-                primaryMuscle: ex.muscle,
-                equipment: ex.equipment,
-                instructions: ex.instructions,
-                isUserCreated: false
-            )
-            context.insert(exercise)
+            let key = ex.name.lowercased()
+            let exercise: Exercise
 
-            // External image
-            let img = ExerciseMedia(type: .remoteImage, value: ex.imageURL, order: 0)
-            img.exercise = exercise
-            context.insert(img)
+            if let found = byName[key] {
+                // Update core fields for seeded/default exercises, keep user-created data untouched.
+                if !found.isUserCreated {
+                    found.primaryMuscle = ex.muscle
+                    found.equipment = ex.equipment
+                    if !ex.instructions.isEmpty { found.instructions = ex.instructions }
+                }
+                exercise = found
+            } else {
+                let created = Exercise(
+                    name: ex.name,
+                    primaryMuscle: ex.muscle,
+                    equipment: ex.equipment,
+                    instructions: ex.instructions,
+                    isUserCreated: false
+                )
+                context.insert(created)
+                byName[key] = created
+                exercise = created
+            }
 
-            // YouTube video
+            // Ensure media entries exist without duplicating.
+            if !ex.imageURL.isEmpty {
+                let hasImage = exercise.media.contains { $0.type == .remoteImage && $0.value == ex.imageURL }
+                if !hasImage {
+                    let img = ExerciseMedia(type: .remoteImage, value: ex.imageURL, order: 0)
+                    img.exercise = exercise
+                    context.insert(img)
+                }
+            }
+
             if !ex.videoId.isEmpty {
-                let vid = ExerciseMedia(type: .youtubeVideo, value: ex.videoId, order: 1)
-                vid.exercise = exercise
-                context.insert(vid)
+                let hasVideo = exercise.media.contains { $0.type == .youtubeVideo && $0.value == ex.videoId }
+                if !hasVideo {
+                    let vid = ExerciseMedia(type: .youtubeVideo, value: ex.videoId, order: 1)
+                    vid.exercise = exercise
+                    context.insert(vid)
+                }
             }
         }
 
-        // Seed Templates
-        let pushTemplate = WorkoutTemplate(title: "Push Day", notes: "Chest, shoulders, triceps")
-        context.insert(pushTemplate)
+        // Upsert templates by title.
+        let existingTemplates = (try? context.fetch(FetchDescriptor<WorkoutTemplate>())) ?? []
+        var templatesByTitle: [String: WorkoutTemplate] = Dictionary(uniqueKeysWithValues: existingTemplates.map { ($0.title.lowercased(), $0) })
 
-        let pullTemplate = WorkoutTemplate(title: "Pull Day", notes: "Back, biceps")
-        context.insert(pullTemplate)
+        func upsertTemplate(title: String, notes: String) -> WorkoutTemplate {
+            let key = title.lowercased()
+            if let t = templatesByTitle[key] {
+                if t.notes.isEmpty { t.notes = notes }
+                return t
+            }
+            let t = WorkoutTemplate(title: title, notes: notes)
+            context.insert(t)
+            templatesByTitle[key] = t
+            return t
+        }
 
-        let legTemplate = WorkoutTemplate(title: "Leg Day", notes: "Quads, hamstrings")
-        context.insert(legTemplate)
+        let pushTemplate = upsertTemplate(title: "Push Day", notes: "Chest, shoulders, triceps")
+        let pullTemplate = upsertTemplate(title: "Pull Day", notes: "Back, biceps")
+        let legTemplate = upsertTemplate(title: "Leg Day", notes: "Quads, hamstrings")
 
-        // Fetch inserted exercises for templates
-        let allExercises = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
-        func ex(named n: String) -> Exercise? { allExercises.first { $0.name == n } }
+        func ex(named n: String) -> Exercise? { byName[n.lowercased()] }
+
+        func ensureItem(template: WorkoutTemplate, exerciseName: String, order: Int, sets: Int, reps: Int) {
+            guard let exercise = ex(named: exerciseName) else { return }
+            let exists = template.items.contains { $0.exercise?.id == exercise.id }
+            if exists { return }
+            let item = TemplateItem(order: order, defaultSets: sets, defaultReps: reps)
+            item.template = template
+            item.exercise = exercise
+            context.insert(item)
+        }
 
         let pushItems: [(String, Int)] = [
             ("Bench Press", 0),
@@ -133,14 +268,7 @@ enum SeedData {
             ("Overhead Press", 2),
             ("Tricep Pushdown", 3)
         ]
-        for (name, order) in pushItems {
-            if let exercise = ex(named: name) {
-                let item = TemplateItem(order: order, defaultSets: 4, defaultReps: 8)
-                item.template = pushTemplate
-                item.exercise = exercise
-                context.insert(item)
-            }
-        }
+        for (name, order) in pushItems { ensureItem(template: pushTemplate, exerciseName: name, order: order, sets: 4, reps: 8) }
 
         let pullItems: [(String, Int)] = [
             ("Pull-Up", 0),
@@ -148,27 +276,50 @@ enum SeedData {
             ("Dumbbell Row", 2),
             ("Barbell Curl", 3)
         ]
-        for (name, order) in pullItems {
-            if let exercise = ex(named: name) {
-                let item = TemplateItem(order: order, defaultSets: 4, defaultReps: 8)
-                item.template = pullTemplate
-                item.exercise = exercise
-                context.insert(item)
-            }
-        }
+        for (name, order) in pullItems { ensureItem(template: pullTemplate, exerciseName: name, order: order, sets: 4, reps: 8) }
 
         let legItems: [(String, Int)] = [
             ("Barbell Back Squat", 0),
             ("Romanian Deadlift", 1)
         ]
-        for (name, order) in legItems {
-            if let exercise = ex(named: name) {
-                let item = TemplateItem(order: order, defaultSets: 4, defaultReps: 8)
-                item.template = legTemplate
-                item.exercise = exercise
-                context.insert(item)
-            }
-        }
+        for (name, order) in legItems { ensureItem(template: legTemplate, exerciseName: name, order: order, sets: 4, reps: 8) }
+
+        let day1 = upsertTemplate(title: "Day 1: Chest + Triceps", notes: "Chest and triceps focused workout")
+        let day2 = upsertTemplate(title: "Day 2: Back + Biceps", notes: "Back and biceps focused workout")
+        let day3 = upsertTemplate(title: "Day 3: Cardio + Core", notes: "Cardio and core session")
+        let day4 = upsertTemplate(title: "Day 4: Legs", notes: "Leg-focused workout")
+        let day5 = upsertTemplate(title: "Day 5: Shoulders + Core", notes: "Shoulders and core")
+
+        ensureItem(template: day1, exerciseName: "Bench Press", order: 0, sets: 3, reps: 10)
+        ensureItem(template: day1, exerciseName: "Incline Dumbbell Press", order: 1, sets: 3, reps: 10)
+        ensureItem(template: day1, exerciseName: "Chest Fly", order: 2, sets: 3, reps: 12)
+        ensureItem(template: day1, exerciseName: "Tricep Pushdown", order: 3, sets: 3, reps: 12)
+        ensureItem(template: day1, exerciseName: "Dips", order: 4, sets: 3, reps: 8)
+
+        ensureItem(template: day2, exerciseName: "Lat Pulldown", order: 0, sets: 3, reps: 10)
+        ensureItem(template: day2, exerciseName: "Seated Row", order: 1, sets: 3, reps: 10)
+        ensureItem(template: day2, exerciseName: "Deadlift", order: 2, sets: 3, reps: 8)
+        ensureItem(template: day2, exerciseName: "Barbell Curl", order: 3, sets: 3, reps: 10)
+        ensureItem(template: day2, exerciseName: "Hammer Curl", order: 4, sets: 3, reps: 12)
+
+        ensureItem(template: day3, exerciseName: "Treadmill (Cardio)", order: 0, sets: 1, reps: 20)
+        ensureItem(template: day3, exerciseName: "Cycling (Cardio)", order: 1, sets: 1, reps: 10)
+        ensureItem(template: day3, exerciseName: "Plank", order: 2, sets: 3, reps: 30)
+        ensureItem(template: day3, exerciseName: "Leg Raises", order: 3, sets: 3, reps: 12)
+        ensureItem(template: day3, exerciseName: "Russian Twist", order: 4, sets: 3, reps: 20)
+
+        ensureItem(template: day4, exerciseName: "Barbell Back Squat", order: 0, sets: 3, reps: 10)
+        ensureItem(template: day4, exerciseName: "Leg Press", order: 1, sets: 3, reps: 12)
+        ensureItem(template: day4, exerciseName: "Lunges", order: 2, sets: 3, reps: 10)
+        ensureItem(template: day4, exerciseName: "Leg Curl", order: 3, sets: 3, reps: 12)
+        ensureItem(template: day4, exerciseName: "Calf Raises", order: 4, sets: 3, reps: 15)
+
+        ensureItem(template: day5, exerciseName: "Overhead Press", order: 0, sets: 3, reps: 10)
+        ensureItem(template: day5, exerciseName: "Lateral Raise", order: 1, sets: 3, reps: 12)
+        ensureItem(template: day5, exerciseName: "Front Raise", order: 2, sets: 3, reps: 12)
+        ensureItem(template: day5, exerciseName: "Shrugs", order: 3, sets: 3, reps: 12)
+        ensureItem(template: day5, exerciseName: "Bicycle Crunch", order: 4, sets: 3, reps: 20)
+        ensureItem(template: day5, exerciseName: "Plank", order: 5, sets: 3, reps: 45)
 
         try? context.save()
     }
