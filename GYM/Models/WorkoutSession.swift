@@ -9,6 +9,7 @@ final class WorkoutSession {
     var duration: TimeInterval   // seconds
     var isFinished: Bool
     var completedAt: Date?
+    @Attribute var estimatedCaloriesBurned: Double = 0.0
 
     var template: WorkoutTemplate?
     @Relationship(deleteRule: .cascade) var sessionExercises: [SessionExercise]

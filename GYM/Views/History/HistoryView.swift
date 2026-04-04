@@ -169,6 +169,7 @@ struct HistoryView: View {
                                 HistorySessionCard(session: session)
                             }
                             .buttonStyle(.plain)
+                            .contentShape(Rectangle())
 
                             if idx < group.sessions.count - 1 {
                                 Divider().padding(.leading, 56)
@@ -289,5 +290,6 @@ private struct HistorySessionCard: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
+        .contentShape(Rectangle())
     }
 }

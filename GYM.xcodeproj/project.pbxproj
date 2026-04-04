@@ -51,14 +51,24 @@
         F5A5BCD11A614314909918BA /* MediaHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E15E5477CC84F84AAEC107F /* MediaHelper.swift */; };
         F5C06F912D6A43A695707116 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8D566D49664FCCA897B752 /* UserSettings.swift */; };
         F77DB6CCEDA348319F7E5A6B /* AttendanceRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D9A91A06E944A3A8D7F8B2 /* AttendanceRecord.swift */; };
-		BB0001001001001001001001 /* WorkoutGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001001001001001001001 /* WorkoutGoal.swift */; };
-		BB0002002002002002002002 /* GoalsAndAchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002002002002002002002 /* GoalsAndAchievementsView.swift */; };
-		BB0003003003003003003003 /* WorkoutAIAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */; };
-		BB0004004004004004004004 /* ProgressChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0004004004004004004004 /* ProgressChartsView.swift */; };
-		BB0005005005005005005005 /* WorkoutAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */; };
-		BB0006006006006006006006 /* AIWorkoutAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */; };
-		BB0007007007007007007007 /* PlateCalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0007007007007007007007 /* PlateCalculatorView.swift */; };
-		BB0008008008008008008008 /* HeaderStylesPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0008008008008008008008 /* HeaderStylesPreview.swift */; };
+        BB0001001001001001001001 /* WorkoutGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001001001001001001001 /* WorkoutGoal.swift */; };
+        BB0002002002002002002002 /* GoalsAndAchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002002002002002002002 /* GoalsAndAchievementsView.swift */; };
+        BB0003003003003003003003 /* WorkoutAIAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */; };
+        BB0004004004004004004004 /* ProgressChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0004004004004004004004 /* ProgressChartsView.swift */; };
+        BB0005005005005005005005 /* WorkoutAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */; };
+        BB0006006006006006006006 /* AIWorkoutAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */; };
+        BB0007007007007007007007 /* PlateCalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0007007007007007007007 /* PlateCalculatorView.swift */; };
+        BB0008008008008008008008 /* HeaderStylesPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0008008008008008008008 /* HeaderStylesPreview.swift */; };
+        CC0010010010010010010010 /* ExercisePreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0010010010010010010010 /* ExercisePreviewSheet.swift */; };
+        CC0011011011011011011011 /* CalorieBurnCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0011011011011011011011 /* CalorieBurnCalculator.swift */; };
+        CC0012012012012012012012 /* DefaultPlansBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0012012012012012012012 /* DefaultPlansBuilder.swift */; };
+        CC0013013013013013013013 /* ExerciseAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0013013013013013013013 /* ExerciseAnimationView.swift */; };
+        CC0014014014014014014014 /* WorkoutPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0014014014014014014014 /* WorkoutPlan.swift */; };
+        CC0015015015015015015015 /* WorkoutPlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0015015015015015015015 /* WorkoutPlansView.swift */; };
+        CC0016016016016016016016 /* NewPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0016016016016016016016 /* NewPlanView.swift */; };
+        CC0017017017017017017017 /* PlanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0017017017017017017017 /* PlanDetailView.swift */; };
+        CC0018018018018018018018 /* PlanWeekDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0018018018018018018018 /* PlanWeekDetailView.swift */; };
+        CC0019019019019019019019 /* ActivePlanHomeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0019019019019019019019 /* ActivePlanHomeCard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -107,14 +117,24 @@
         F20304050607080910B0C0D0 /* RestTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerView.swift; sourceTree = "<group>"; };
         F52C6F9DBC7449BDAC187A04 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
         F569FC257D2641CC80558A87 /* ExerciseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseDetailView.swift; sourceTree = "<group>"; };
-		AA0001001001001001001001 /* WorkoutGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutGoal.swift; sourceTree = "<group>"; };
-		AA0002002002002002002002 /* GoalsAndAchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsAndAchievementsView.swift; sourceTree = "<group>"; };
-		AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAIAnalysisView.swift; sourceTree = "<group>"; };
-		AA0004004004004004004004 /* ProgressChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressChartsView.swift; sourceTree = "<group>"; };
-		AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAnalysisViewModel.swift; sourceTree = "<group>"; };
-		AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIWorkoutAnalysisService.swift; sourceTree = "<group>"; };
-		AA0007007007007007007007 /* PlateCalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateCalculatorView.swift; sourceTree = "<group>"; };
-		AA0008008008008008008008 /* HeaderStylesPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderStylesPreview.swift; sourceTree = "<group>"; };
+        AA0001001001001001001001 /* WorkoutGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutGoal.swift; sourceTree = "<group>"; };
+        AA0002002002002002002002 /* GoalsAndAchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsAndAchievementsView.swift; sourceTree = "<group>"; };
+        AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAIAnalysisView.swift; sourceTree = "<group>"; };
+        AA0004004004004004004004 /* ProgressChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressChartsView.swift; sourceTree = "<group>"; };
+        AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAnalysisViewModel.swift; sourceTree = "<group>"; };
+        AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIWorkoutAnalysisService.swift; sourceTree = "<group>"; };
+        AA0007007007007007007007 /* PlateCalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateCalculatorView.swift; sourceTree = "<group>"; };
+        AA0008008008008008008008 /* HeaderStylesPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderStylesPreview.swift; sourceTree = "<group>"; };
+        DD0010010010010010010010 /* ExercisePreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercisePreviewSheet.swift; sourceTree = "<group>"; };
+        DD0011011011011011011011 /* CalorieBurnCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieBurnCalculator.swift; sourceTree = "<group>"; };
+        DD0012012012012012012012 /* DefaultPlansBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultPlansBuilder.swift; sourceTree = "<group>"; };
+        DD0013013013013013013013 /* ExerciseAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseAnimationView.swift; sourceTree = "<group>"; };
+        DD0014014014014014014014 /* WorkoutPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlan.swift; sourceTree = "<group>"; };
+        DD0015015015015015015015 /* WorkoutPlansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlansView.swift; sourceTree = "<group>"; };
+        DD0016016016016016016016 /* NewPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPlanView.swift; sourceTree = "<group>"; };
+        DD0017017017017017017017 /* PlanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDetailView.swift; sourceTree = "<group>"; };
+        DD0018018018018018018018 /* PlanWeekDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWeekDetailView.swift; sourceTree = "<group>"; };
+        DD0019019019019019019019 /* ActivePlanHomeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivePlanHomeCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -140,7 +160,9 @@
                 7EBEB5ED1B67485EBE695255 /* SetEntry.swift */,
                 C4D9A91A06E944A3A8D7F8B2 /* AttendanceRecord.swift */,
                 EA2F3B8C1D9E4F708756A392 /* PersonalRecord.swift */,
-				AA0001001001001001001001 /* WorkoutGoal.swift */,
+                AA0001001001001001001001 /* WorkoutGoal.swift */,
+                DD0014014014014014014014 /* WorkoutPlan.swift */,
+                DD0012012012012012012012 /* DefaultPlansBuilder.swift */,
             );
             path = Models;
             sourceTree = "<group>";
@@ -169,7 +191,8 @@
             children = (
                 40A1E06256134F91B460AE07 /* ActiveSessionView.swift */,
                 F20304050607080910B0C0D0 /* RestTimerView.swift */,
-				AA0007007007007007007007 /* PlateCalculatorView.swift */,
+                AA0007007007007007007007 /* PlateCalculatorView.swift */,
+                DD0010010010010010010010 /* ExercisePreviewSheet.swift */,
             );
             path = Session;
             sourceTree = "<group>";
@@ -202,7 +225,7 @@
             isa = PBXGroup;
             children = (
                 120304050607080910B0C0D0 /* ExercisesViewModel.swift */,
-				AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */,
+                AA0005005005005005005005 /* WorkoutAnalysisViewModel.swift */,
             );
             path = ViewModels;
             sourceTree = "<group>";
@@ -213,15 +236,16 @@
                 AC3433739FEE4C82B48D0135 /* RootView.swift */,
                 B2C3D4E5F6070809100A0B0C /* AdvancedAnalyticsView.swift */,
                 C2D3E4F505060708091A0B0C /* AttendanceCalendarView.swift */,
-				AA0002002002002002002002 /* GoalsAndAchievementsView.swift */,
-				AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */,
-				AA0004004004004004004004 /* ProgressChartsView.swift */,
+                AA0002002002002002002002 /* GoalsAndAchievementsView.swift */,
+                AA0003003003003003003003 /* WorkoutAIAnalysisView.swift */,
+                AA0004004004004004004004 /* ProgressChartsView.swift */,
                 EE07F30913E54690A62DAA5B /* Today */,
                 C9E7A93C84AA4FB78FC84FD8 /* Exercises */,
                 2FF035DD8E42445A9BCA5BA0 /* Templates */,
                 662EB1DE2C704A3D82E6F1C6 /* Session */,
                 3F8A56A8D53041D7A918D0DD /* History */,
                 A2663D1BA74F460791617F90 /* Settings */,
+                EE0020020020020020020020 /* Plans */,
             );
             path = Views;
             sourceTree = "<group>";
@@ -249,7 +273,8 @@
                 D1AA5B74C3494DD1A9CF5A15 /* WorkoutDataExporter.swift */,
                 AA1B2C3D4E5F6A7B8C9D0E1E /* NotificationManager.swift */,
                 5A1B2C3D4E5F6A7B8C9D0E1E /* ImportManager.swift */,
-				AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */,
+                AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */,
+                DD0011011011011011011011 /* CalorieBurnCalculator.swift */,
             );
             path = Helpers;
             sourceTree = "<group>";
@@ -278,6 +303,7 @@
                 9B19FC65D6BC4C1381AF6A03 /* AddEditExerciseView.swift */,
                 D2E3F405060708091011A0B0 /* ExerciseStatsView.swift */,
                 8D2E3F4051627384A5B6C7D7 /* ImportExercisesView.swift */,
+                DD0013013013013013013013 /* ExerciseAnimationView.swift */,
             );
             path = Exercises;
             sourceTree = "<group>";
@@ -294,9 +320,21 @@
             isa = PBXGroup;
             children = (
                 F52C6F9DBC7449BDAC187A04 /* TodayView.swift */,
-				AA0008008008008008008008 /* HeaderStylesPreview.swift */,
+                AA0008008008008008008008 /* HeaderStylesPreview.swift */,
             );
             path = Today;
+            sourceTree = "<group>";
+        };
+        EE0020020020020020020020 /* Plans */ = {
+            isa = PBXGroup;
+            children = (
+                DD0015015015015015015015 /* WorkoutPlansView.swift */,
+                DD0016016016016016016016 /* NewPlanView.swift */,
+                DD0017017017017017017017 /* PlanDetailView.swift */,
+                DD0018018018018018018018 /* PlanWeekDetailView.swift */,
+                DD0019019019019019019019 /* ActivePlanHomeCard.swift */,
+            );
+            path = Plans;
             sourceTree = "<group>";
         };
 /* End PBXGroup section */
@@ -411,14 +449,24 @@
                 F10203040506070809A0B0C0 /* RestTimerView.swift in Sources */,
                 7C1D2E3F405162738495A6B7 /* ImportPlanView.swift in Sources */,
                 110203040506070809A0B0C0 /* ExercisesViewModel.swift in Sources */,
-				BB0001001001001001001001 /* WorkoutGoal.swift in Sources */,
-				BB0002002002002002002002 /* GoalsAndAchievementsView.swift in Sources */,
-				BB0003003003003003003003 /* WorkoutAIAnalysisView.swift in Sources */,
-				BB0004004004004004004004 /* ProgressChartsView.swift in Sources */,
-				BB0005005005005005005005 /* WorkoutAnalysisViewModel.swift in Sources */,
-				BB0006006006006006006006 /* AIWorkoutAnalysisService.swift in Sources */,
-				BB0007007007007007007007 /* PlateCalculatorView.swift in Sources */,
-				BB0008008008008008008008 /* HeaderStylesPreview.swift in Sources */,
+                BB0001001001001001001001 /* WorkoutGoal.swift in Sources */,
+                BB0002002002002002002002 /* GoalsAndAchievementsView.swift in Sources */,
+                BB0003003003003003003003 /* WorkoutAIAnalysisView.swift in Sources */,
+                BB0004004004004004004004 /* ProgressChartsView.swift in Sources */,
+                BB0005005005005005005005 /* WorkoutAnalysisViewModel.swift in Sources */,
+                BB0006006006006006006006 /* AIWorkoutAnalysisService.swift in Sources */,
+                BB0007007007007007007007 /* PlateCalculatorView.swift in Sources */,
+                BB0008008008008008008008 /* HeaderStylesPreview.swift in Sources */,
+                CC0010010010010010010010 /* ExercisePreviewSheet.swift in Sources */,
+                CC0011011011011011011011 /* CalorieBurnCalculator.swift in Sources */,
+                CC0012012012012012012012 /* DefaultPlansBuilder.swift in Sources */,
+                CC0013013013013013013013 /* ExerciseAnimationView.swift in Sources */,
+                CC0014014014014014014014 /* WorkoutPlan.swift in Sources */,
+                CC0015015015015015015015 /* WorkoutPlansView.swift in Sources */,
+                CC0016016016016016016016 /* NewPlanView.swift in Sources */,
+                CC0017017017017017017017 /* PlanDetailView.swift in Sources */,
+                CC0018018018018018018018 /* PlanWeekDetailView.swift in Sources */,
+                CC0019019019019019019019 /* ActivePlanHomeCard.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
@@ -512,7 +560,7 @@
                 );
                 MARKETING_VERSION = 1.0;
                 PRODUCT_BUNDLE_IDENTIFIER = com.fitsync.workouttracker;
-				INFOPLIST_KEY_CFBundleDisplayName = FitSync;
+                INFOPLIST_KEY_CFBundleDisplayName = FitSync;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SDKROOT = iphoneos;
                 SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -550,7 +598,7 @@
                 );
                 MARKETING_VERSION = 1.0;
                 PRODUCT_BUNDLE_IDENTIFIER = com.fitsync.workouttracker;
-				INFOPLIST_KEY_CFBundleDisplayName = FitSync;
+                INFOPLIST_KEY_CFBundleDisplayName = FitSync;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SDKROOT = iphoneos;
                 SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

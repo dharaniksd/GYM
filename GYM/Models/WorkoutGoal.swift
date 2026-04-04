@@ -4,12 +4,13 @@ import SwiftData
 // MARK: - Goal Type
 
 enum GoalType: String, CaseIterable, Codable {
-    case weeklyFrequency  = "weekly_frequency"   // X workouts per week
-    case totalVolume      = "total_volume"        // Lift X kg total in a period
-    case exerciseWeight   = "exercise_weight"     // Reach X kg on a specific lift
-    case exerciseReps     = "exercise_reps"       // Hit X reps on a specific exercise
-    case streak           = "streak"              // Maintain X day streak
-    case bodyweight       = "bodyweight"          // Reach target bodyweight
+    case weeklyFrequency  = "weekly_frequency"
+    case totalVolume      = "total_volume"
+    case exerciseWeight   = "exercise_weight"
+    case exerciseReps     = "exercise_reps"
+    case streak           = "streak"
+    case bodyweight       = "bodyweight"
+    case caloriesBurned   = "calories_burned"   // weekly kcal target
 
     var displayName: String {
         switch self {
@@ -19,6 +20,7 @@ enum GoalType: String, CaseIterable, Codable {
         case .exerciseReps:     return "Hit Target Reps"
         case .streak:           return "Workout Streak"
         case .bodyweight:       return "Bodyweight Goal"
+        case .caloriesBurned:   return "Calories Burned"
         }
     }
 
@@ -30,6 +32,7 @@ enum GoalType: String, CaseIterable, Codable {
         case .exerciseReps:     return "repeat.circle.fill"
         case .streak:           return "flame.fill"
         case .bodyweight:       return "figure.stand"
+        case .caloriesBurned:   return "flame.circle.fill"
         }
     }
 
@@ -41,6 +44,7 @@ enum GoalType: String, CaseIterable, Codable {
         case .exerciseReps:     return "reps"
         case .streak:           return "days"
         case .bodyweight:       return UserSettings.shared.weightUnit.rawValue
+        case .caloriesBurned:   return "kcal/week"
         }
     }
 }
@@ -239,7 +243,7 @@ struct AchievementDefinition {
         // Volume
         AchievementDefinition(
             id: "volume_1000", title: "Volume King 👑",
-            detail: "Lifted 1,000 kg total volume in a single session",
+            detail: "Lifted 1,000 \(UserSettings.shared.weightUnit.rawValue) total volume in a single session",
             systemImage: "scalemass.fill", category: .volume, threshold: 1000,
             checkUnlocked: { sessions in
                 sessions.filter(\.isFinished).contains { $0.totalVolume() >= 1000 }
@@ -247,7 +251,7 @@ struct AchievementDefinition {
         ),
         AchievementDefinition(
             id: "volume_10000", title: "Volume Monster 🦣",
-            detail: "Accumulated 10,000 kg total volume all-time",
+            detail: "Accumulated 10,000 \(UserSettings.shared.weightUnit.rawValue) total volume all-time",
             systemImage: "chart.bar.fill", category: .volume, threshold: 10000,
             checkUnlocked: { sessions in
                 sessions.filter(\.isFinished).reduce(0) { $0 + $1.totalVolume() } >= 10000
@@ -296,6 +300,23 @@ struct AchievementDefinition {
                     .flatMap { $0.sessionExercises }
                     .compactMap { $0.exercise?.name }
                 return Set(names).count >= 10
+            }
+        ),
+        // Calorie achievements
+        AchievementDefinition(
+            id: "calories_500", title: "Furnace 🔥",
+            detail: "Burned 500 kcal in a single workout",
+            systemImage: "flame.fill", category: .milestone, threshold: 500,
+            checkUnlocked: { sessions in
+                sessions.filter(\.isFinished).contains { $0.estimatedCaloriesBurned >= 500 }
+            }
+        ),
+        AchievementDefinition(
+            id: "calories_5000", title: "Inferno 🌋",
+            detail: "Burned 5,000 kcal across all workouts",
+            systemImage: "flame.circle.fill", category: .volume, threshold: 5000,
+            checkUnlocked: { sessions in
+                sessions.filter(\.isFinished).reduce(0) { $0 + $1.estimatedCaloriesBurned } >= 5000
             }
         ),
     ]

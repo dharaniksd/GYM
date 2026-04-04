@@ -188,9 +188,13 @@ final class NotificationManager {
         components.hour = 19
         components.minute = 0
 
+        let settings = UserSettings.shared
+        let unit = settings.weightUnit.rawValue
+        let displayVolume = Int(settings.weightUnit == .kg ? totalVolumeKg : totalVolumeKg * 2.20462)
+
         let content = UNMutableNotificationContent()
         content.title = "Your Weekly Recap 📊"
-        content.body = "This week: \(workoutsThisWeek) workout\(workoutsThisWeek == 1 ? "" : "s"), \(Int(totalVolumeKg)) kg lifted, \(streakDays)-day streak. Keep it up!"
+        content.body = "This week: \(workoutsThisWeek) workout\(workoutsThisWeek == 1 ? "" : "s"), \(displayVolume) \(unit) lifted, \(streakDays)-day streak. Keep it up!"
         content.sound = .default
 
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)

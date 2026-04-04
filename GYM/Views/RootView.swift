@@ -2,6 +2,7 @@ import SwiftUI
 
 enum AppSection: String, Hashable, CaseIterable {
     case today       = "Today"
+    case plans       = "Plans"
     case templates   = "Templates"
     case history     = "History"
     case exercises   = "Exercises"
@@ -15,6 +16,7 @@ enum AppSection: String, Hashable, CaseIterable {
     var systemImage: String {
         switch self {
         case .today:       return "sun.max.fill"
+        case .plans:       return "calendar.badge.checkmark"
         case .templates:   return "square.grid.2x2.fill"
         case .history:     return "calendar"
         case .exercises:   return "figure.strengthtraining.traditional"
@@ -35,7 +37,7 @@ struct RootView: View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
             List(selection: $selection) {
                 Section {
-                    ForEach([AppSection.today, .templates, .history, .exercises], id: \.self) { section in
+                    ForEach([AppSection.today, .plans, .templates, .history, .exercises], id: \.self) { section in
                         Label(section.rawValue, systemImage: section.systemImage)
                             .tag(section)
                     }
@@ -71,6 +73,8 @@ struct RootView: View {
         switch section {
         case .today, .none:
             TodayView()
+        case .plans:
+            WorkoutPlansView()
         case .templates:
             TemplatesView()
         case .history:

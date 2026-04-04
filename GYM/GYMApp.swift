@@ -19,7 +19,11 @@ struct FitSyncApp: App {
             PersonalRecord.self,
             WorkoutStats.self,
             WorkoutGoal.self,
-            Achievement.self
+            Achievement.self,
+            WorkoutPlan.self,
+            PlanWeek.self,
+            PlanDay.self,
+            PlanExerciseEntry.self
         ])
 
         let modelConfiguration = ModelConfiguration(

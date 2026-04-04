@@ -181,6 +181,13 @@ struct GoalsAndAchievementsView: View {
                 newValue = Double(streak)
             case .bodyweight:
                 newValue = UserSettings.shared.userBodyweight
+            case .caloriesBurned:
+                // Weekly calories burned
+                let cal = Calendar.current
+                let weekStart = cal.date(from: cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: Date()))!
+                newValue = finished
+                    .filter { $0.date >= weekStart }
+                    .reduce(0) { $0 + $1.estimatedCaloriesBurned }
             }
             goal.currentValue = newValue
             if goal.progress >= 1.0 && goal.status == .active {

@@ -109,10 +109,10 @@ struct ExercisesView: View {
                              label: "Custom",
                              icon: "person.fill",
                              color: .purple)
-            ExerciseStatPill(value: "\(muscles.count - 1)",
-                             label: "Muscle Groups",
-                             icon: "figure.arms.open",
-                             color: .green)
+            ExerciseStatPill(value: "\(exercises.filter { $0.isCardio }.count)",
+                             label: "Cardio",
+                             icon: "heart.fill",
+                             color: .pink)
         }
     }
 
@@ -213,6 +213,7 @@ struct ExercisesView: View {
                                 ModernExerciseRow(exercise: exercise, muscleColor: muscleColor(exercise.primaryMuscle))
                             }
                             .buttonStyle(.plain)
+                            .contentShape(Rectangle())
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 if exercise.isUserCreated {
                                     Button(role: .destructive) {
@@ -299,14 +300,7 @@ private struct ModernExerciseRow: View {
                 if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
                     ExerciseThumbnailView(media: first)
                 } else {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(muscleColor.opacity(0.12))
-                        Image(systemName: "figure.strengthtraining.traditional")
-                            .font(.headline)
-                            .foregroundStyle(muscleColor)
-                    }
-                    .frame(width: 48, height: 48)
+                    ExerciseAnimationView(exercise: exercise, size: 48)
                 }
             }
 
@@ -318,6 +312,14 @@ private struct ModernExerciseRow: View {
                         Image(systemName: "person.fill")
                             .font(.caption2)
                             .foregroundStyle(.purple)
+                    }
+                    if exercise.isCardio {
+                        Text("Cardio")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.pink)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Color.pink.opacity(0.12), in: Capsule())
                     }
                 }
                 HStack(spacing: 6) {
@@ -344,6 +346,7 @@ private struct ModernExerciseRow: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .contentShape(Rectangle())
     }
 }
 
@@ -381,17 +384,20 @@ struct ExerciseRowView: View {
                 if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
                     ExerciseThumbnailView(media: first)
                 } else {
-                    Image(systemName: "figure.strengthtraining.traditional")
-                        .font(.title2)
-                        .foregroundStyle(.secondary)
-                        .frame(width: 48, height: 48)
-                        .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    ExerciseAnimationView(exercise: exercise, size: 48)
                 }
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(exercise.name)
-                    .font(.headline)
+                HStack(spacing: 6) {
+                    Text(exercise.name)
+                        .font(.headline)
+                    if exercise.isCardio {
+                        Image(systemName: "heart.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.pink)
+                    }
+                }
                 HStack(spacing: 6) {
                     if !exercise.primaryMuscle.isEmpty {
                         Text(exercise.primaryMuscle)
@@ -416,6 +422,7 @@ struct ExerciseRowView: View {
             }
         }
         .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 }
 

@@ -46,13 +46,40 @@ struct SessionDetailView: View {
                 if session.duration > 0 {
                     LabeledContent("Duration", value: durationString(session.duration))
                 }
+                // Volume
+                let vol = session.totalVolume()
+                if vol > 0 {
+                    LabeledContent {
+                        Text(String(format: "%.0f %@", vol, settings.weightUnit.rawValue))
+                            .fontWeight(.medium)
+                    } label: {
+                        Label("Total Volume", systemImage: "scalemass.fill")
+                    }
+                }
+                // Calories
+                if session.estimatedCaloriesBurned > 0 {
+                    LabeledContent {
+                        HStack(spacing: 4) {
+                            Image(systemName: "flame.fill")
+                                .foregroundStyle(.orange)
+                                .font(.caption)
+                            Text("\(Int(session.estimatedCaloriesBurned)) kcal")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.orange)
+                        }
+                    } label: {
+                        Label("Calories Burned", systemImage: "flame.fill")
+                            .foregroundStyle(.orange)
+                    }
+                }
                 if !session.notes.isEmpty {
                     LabeledContent("Notes", value: session.notes)
                 }
             }
 
             ForEach(session.sortedExercises) { se in
-                Section(se.exercise?.name ?? "Exercise") {
+                let isCardio = se.exercise?.isCardio ?? false
+                Section {
                     if se.sortedSets.isEmpty {
                         Text("No sets logged")
                             .foregroundStyle(.secondary)
@@ -62,8 +89,13 @@ struct SessionDetailView: View {
                         HStack {
                             Text("Set").frame(width: 40, alignment: .leading)
                             Spacer()
-                            Text("Weight").frame(width: 70, alignment: .trailing)
-                            Text("Reps").frame(width: 50, alignment: .trailing)
+                            if isCardio {
+                                Text("Duration").frame(width: 80, alignment: .trailing)
+                                Text("Level").frame(width: 55, alignment: .trailing)
+                            } else {
+                                Text("Weight").frame(width: 70, alignment: .trailing)
+                                Text("Reps").frame(width: 50, alignment: .trailing)
+                            }
                         }
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -72,12 +104,29 @@ struct SessionDetailView: View {
                             HStack {
                                 Text("\(entry.setNumber)").frame(width: 40, alignment: .leading)
                                 Spacer()
-                                Text(String(format: "%.1f %@", entry.weight, settings.weightUnit.rawValue))
-                                    .frame(width: 70, alignment: .trailing)
-                                Text("\(entry.reps) reps")
-                                    .frame(width: 70, alignment: .trailing)
+                                if isCardio {
+                                    Text(formatDuration(entry.durationSeconds))
+                                        .frame(width: 80, alignment: .trailing)
+                                    Text("Lvl \(entry.cardioLevel)")
+                                        .frame(width: 55, alignment: .trailing)
+                                } else {
+                                    Text(String(format: "%.1f %@", entry.weight, settings.weightUnit.rawValue))
+                                        .frame(width: 70, alignment: .trailing)
+                                    Text("\(entry.reps) reps")
+                                        .frame(width: 70, alignment: .trailing)
+                                }
                             }
                             .font(.subheadline)
+                        }
+                    }
+                } header: {
+                    HStack(spacing: 6) {
+                        Text(se.exercise?.name ?? "Exercise")
+                            .textCase(.none)
+                        if isCardio {
+                            Image(systemName: "heart.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.pink)
                         }
                     }
                 }
@@ -108,5 +157,13 @@ struct SessionDetailView: View {
         let m = Int(seconds) / 60
         let s = Int(seconds) % 60
         return String(format: "%d min %02d sec", m, s)
+    }
+
+    private func formatDuration(_ seconds: Int) -> String {
+        let m = seconds / 60
+        let s = seconds % 60
+        return s == 0
+            ? "\(m) min"
+            : String(format: "%d:%02d min", m, s)
     }
 }

@@ -42,11 +42,14 @@ final class SetEntry {
     var id: UUID
     var setNumber: Int
     var reps: Int
-    var weight: Double   // kg
+    var weight: Double        // kg (strength)
     var notes: String
     var completedAt: Date
     @Attribute var setTypeRaw: String = "working"
     @Attribute var rpe: Double = 0
+    // Cardio fields
+    @Attribute var durationSeconds: Int = 0   // duration in seconds
+    @Attribute var cardioLevel: Int = 5       // effort level 1–10
 
     var sessionExercise: SessionExercise?
 
@@ -70,7 +73,9 @@ final class SetEntry {
         notes: String = "",
         completedAt: Date = Date(),
         setType: SetType = .working,
-        rpe: Double = 0
+        rpe: Double = 0,
+        durationSeconds: Int = 0,
+        cardioLevel: Int = 5
     ) {
         self.id = id
         self.setNumber = setNumber
@@ -80,5 +85,7 @@ final class SetEntry {
         self.completedAt = completedAt
         self.setTypeRaw = setType.rawValue
         self.rpe = rpe
+        self.durationSeconds = durationSeconds
+        self.cardioLevel = cardioLevel
     }
 }

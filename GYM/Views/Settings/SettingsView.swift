@@ -375,6 +375,21 @@ struct SettingsView: View {
 
         Section("About") {
             HStack {
+                Label("Author", systemImage: "person.crop.circle")
+                Spacer()
+                Text("Dharani K S")
+                    .foregroundStyle(.secondary)
+            }
+            
+            Link(destination: URL(string: "https://github.com/dharani-ksd")!) {
+                Label("GitHub: dharani-ksd", systemImage: "link")
+            }
+            
+            Link(destination: URL(string: "https://github.com/dharaniksd")!) {
+                Label("GitHub: dharaniksd", systemImage: "link")
+            }
+
+            HStack {
                 Label("App Version", systemImage: "info.circle")
                 Spacer()
                 Text(appVersion)

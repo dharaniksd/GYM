@@ -20,9 +20,9 @@ struct ExerciseDetailView: View {
 
     var body: some View {
         List {
-            // MARK: Images
-            if !imageMedia.isEmpty {
-                Section {
+            // MARK: Hero — images or animated illustration
+            Section {
+                if !imageMedia.isEmpty {
                     TabView {
                         ForEach(imageMedia) { media in
                             ExerciseDetailImageView(media: media)
@@ -30,17 +30,32 @@ struct ExerciseDetailView: View {
                     }
                     .tabViewStyle(.page)
                     .frame(height: 240)
-                    .listRowInsets(EdgeInsets())
+                } else {
+                    ExerciseAnimationDetailView(exercise: exercise, height: 240)
+                        .listRowInsets(EdgeInsets())
                 }
             }
+            .listRowInsets(EdgeInsets())
 
             // MARK: Info
             Section("Details") {
+                LabeledContent("Type") {
+                    Label(exercise.exerciseType.displayName, systemImage: exercise.exerciseType.systemImage)
+                        .font(.subheadline.bold())
+                        .foregroundStyle(exercise.isCardio ? .pink : .blue)
+                }
                 if !exercise.primaryMuscle.isEmpty {
                     LabeledContent("Muscle Group", value: exercise.primaryMuscle)
                 }
                 if !exercise.equipment.isEmpty {
                     LabeledContent("Equipment", value: exercise.equipment)
+                }
+                if exercise.isCardio {
+                    LabeledContent("Tracked As") {
+                        Text("Duration + Level")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
 

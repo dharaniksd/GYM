@@ -17,6 +17,7 @@ struct ActiveSessionView: View {
     @State private var timer: Timer?
     @State private var showingFinishConfirm = false
     @State private var showingPlateCalculator = false
+    @State private var previewRequest: ExercisePreviewRequest?
 
     private var timeString: String {
         let h = elapsedSeconds / 3600
@@ -31,8 +32,10 @@ struct ActiveSessionView: View {
     }
 
     private var estimatedCalories: Double {
-        let volume = sessionStats.totalVolume
-        return volume / 100 * 3
+        // Live estimate during the session using elapsed time + bodyweight
+        let bwKg = CalorieBurnCalculator.bodyweightInKg(settings: UserSettings.shared)
+        let bw = bwKg > 20 ? bwKg : 75.0
+        return CalorieBurnCalculator.estimateFromDuration(TimeInterval(elapsedSeconds), bodyweightKg: bw)
     }
 
     var body: some View {
@@ -111,7 +114,7 @@ struct ActiveSessionView: View {
 
             // Exercises
             ForEach(session.sortedExercises) { se in
-                SessionExerciseSection(sessionExercise: se)
+                SessionExerciseSection(sessionExercise: se, previewRequest: $previewRequest)
             }
 
             // Add exercise
@@ -160,6 +163,15 @@ struct ActiveSessionView: View {
         .sheet(isPresented: $showingPlateCalculator) {
             PlateCalculatorView()
         }
+        .sheet(item: $previewRequest) { request in
+            ExercisePreviewSheet(
+                exercise: request.exercise,
+                onStart: request.isForStart ? {
+                    request.onStart()
+                    previewRequest = nil
+                } : nil
+            )
+        }
         .confirmationDialog("Finish Workout?", isPresented: $showingFinishConfirm, titleVisibility: .visible) {
             Button("Finish") { finishSession() }
             Button("Cancel", role: .cancel) {}
@@ -196,8 +208,13 @@ struct ActiveSessionView: View {
         se.session = session
         se.exercise = exercise
         context.insert(se)
-        // Add one default set
-        let entry = SetEntry(setNumber: 1, reps: 10, weight: 0)
+        // Add one default set (cardio: 10 min level 5; strength: 10 reps 0 kg)
+        let entry: SetEntry
+        if exercise.isCardio {
+            entry = SetEntry(setNumber: 1, reps: 0, weight: 0, durationSeconds: 600, cardioLevel: 5)
+        } else {
+            entry = SetEntry(setNumber: 1, reps: 10, weight: 0)
+        }
         entry.sessionExercise = se
         context.insert(entry)
         try? context.save()
@@ -208,6 +225,9 @@ struct ActiveSessionView: View {
         session.isFinished = true
         session.completedAt = Date()
         session.duration = TimeInterval(elapsedSeconds)
+
+        // Persist accurate calorie burn (uses full set data now that session is complete)
+        session.estimatedCaloriesBurned = CalorieBurnCalculator.totalCalories(for: session)
         
         // Reset inactivity reminder (user just worked out)
         NotificationManager.shared.scheduleInactivityReminder(afterDays: NotificationManager.shared.inactivityReminderDays)
@@ -225,19 +245,19 @@ struct ActiveSessionView: View {
             healthKit.saveWorkout(
                 date: session.date,
                 duration: TimeInterval(elapsedSeconds),
-                calories: estimatedCalories,
+                calories: session.estimatedCaloriesBurned,
                 exerciseCount: session.sessionExercises.count,
                 totalVolume: sessionStats.totalVolume
             )
         }
-        
+
         // Send to Apple Watch
         watchConnectivity.sendActiveWorkout(
             duration: TimeInterval(elapsedSeconds),
             exerciseCount: session.sessionExercises.count,
             totalVolume: sessionStats.totalVolume,
             totalSets: sessionStats.setCount,
-            estimatedCalories: estimatedCalories
+            estimatedCalories: session.estimatedCaloriesBurned
         )
         
         try? context.save()
@@ -258,6 +278,7 @@ struct ActiveSessionView: View {
 private struct SessionExerciseSection: View {
     @Bindable var sessionExercise: SessionExercise
     @Environment(\.modelContext) private var context
+    @Binding var previewRequest: ExercisePreviewRequest?
 
     @State private var isStarted = false
     @State private var restSecondsRemaining: Int = 0
@@ -269,6 +290,9 @@ private struct SessionExerciseSection: View {
     private var exerciseName: String {
         sessionExercise.exercise?.name ?? "Exercise"
     }
+    private var isCardio: Bool {
+        sessionExercise.exercise?.isCardio ?? false
+    }
     private var isResting: Bool { restSecondsRemaining > 0 }
 
     var body: some View {
@@ -276,7 +300,15 @@ private struct SessionExerciseSection: View {
             // Start / In Progress banner
             if !isStarted {
                 Button {
-                    isStarted = true
+                    if let exercise = sessionExercise.exercise {
+                        previewRequest = ExercisePreviewRequest(
+                            exercise: exercise,
+                            isForStart: true,
+                            onStart: { isStarted = true }
+                        )
+                    } else {
+                        isStarted = true
+                    }
                 } label: {
                     Label("Start \(exerciseName)", systemImage: "play.fill")
                         .font(.subheadline.bold())
@@ -320,6 +352,7 @@ private struct SessionExerciseSection: View {
                 SetEntryRow(
                     setEntry: setEntry,
                     isExerciseStarted: isStarted,
+                    isCardio: isCardio,
                     exerciseName: exerciseName,
                     totalSets: sessionExercise.sets.count,
                     onSetDone: { setNum, nextNum in
@@ -347,6 +380,30 @@ private struct SessionExerciseSection: View {
                 HStack {
                     Text(exerciseName)
                         .textCase(.none)
+                    if isCardio {
+                        Image(systemName: "heart.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.pink)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(Color.pink.opacity(0.12))
+                            .clipShape(Capsule())
+                    }
+                    // Info button — shows exercise preview
+                    if let exercise = sessionExercise.exercise {
+                        Button {
+                            previewRequest = ExercisePreviewRequest(
+                                exercise: exercise,
+                                isForStart: false,
+                                onStart: {}
+                            )
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .font(.caption)
+                                .foregroundStyle(Color.accentColor)
+                        }
+                        .buttonStyle(.plain)
+                    }
                     Spacer()
                     Button(role: .destructive) {
                         context.delete(sessionExercise)
@@ -359,26 +416,28 @@ private struct SessionExerciseSection: View {
                     .buttonStyle(.plain)
                 }
 
-                // 1RM hint
-                let best1RM = sessionExercise.bestEstimated1RM()
-                if best1RM > 0 {
-                    HStack(spacing: 6) {
-                        Image(systemName: "trophy.fill")
-                            .font(.caption2)
-                            .foregroundStyle(.yellow)
-                        Text(String(format: "Est. 1RM: %.1f %@", best1RM, UserSettings.shared.weightUnit.rawValue))
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        if let suggested = sessionExercise.suggestedNextWeight() {
-                            Text("→")
+                // 1RM hint (strength only)
+                if !isCardio {
+                    let best1RM = sessionExercise.bestEstimated1RM()
+                    if best1RM > 0 {
+                        HStack(spacing: 6) {
+                            Image(systemName: "trophy.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.yellow)
+                            Text(String(format: "Est. 1RM: %.1f %@", best1RM, UserSettings.shared.weightUnit.rawValue))
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
-                            Text(String(format: "Next: %.1f %@", suggested, UserSettings.shared.weightUnit.rawValue))
-                                .font(.caption2.bold())
-                                .foregroundStyle(.green)
+                            if let suggested = sessionExercise.suggestedNextWeight() {
+                                Text("→")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                Text(String(format: "Next: %.1f %@", suggested, UserSettings.shared.weightUnit.rawValue))
+                                    .font(.caption2.bold())
+                                    .foregroundStyle(.green)
+                            }
                         }
+                        .textCase(.none)
                     }
-                    .textCase(.none)
                 }
             }
         }
@@ -432,9 +491,16 @@ private struct SessionExerciseSection: View {
 
     private func addSet() {
         let nextNumber = (sessionExercise.sets.map { $0.setNumber }.max() ?? 0) + 1
-        let prevWeight = sessionExercise.sortedSets.last?.weight ?? 0
-        let prevReps   = sessionExercise.sortedSets.last?.reps ?? 10
-        let entry = SetEntry(setNumber: nextNumber, reps: prevReps, weight: prevWeight)
+        let entry: SetEntry
+        if isCardio {
+            let prevDuration = sessionExercise.sortedSets.last?.durationSeconds ?? 600
+            let prevLevel    = sessionExercise.sortedSets.last?.cardioLevel ?? 5
+            entry = SetEntry(setNumber: nextNumber, durationSeconds: prevDuration, cardioLevel: prevLevel)
+        } else {
+            let prevWeight = sessionExercise.sortedSets.last?.weight ?? 0
+            let prevReps   = sessionExercise.sortedSets.last?.reps ?? 10
+            entry = SetEntry(setNumber: nextNumber, reps: prevReps, weight: prevWeight)
+        }
         entry.sessionExercise = sessionExercise
         context.insert(entry)
         try? context.save()
@@ -532,12 +598,16 @@ private struct SetEntryRow: View {
     @Environment(\.modelContext) private var context
 
     let isExerciseStarted: Bool
+    let isCardio: Bool
     let exerciseName: String
     let totalSets: Int
     let onSetDone: (Int, Int) -> Void  // (completedSet, nextSet)
 
     @State private var isDone = false
     @State private var settings = UserSettings.shared
+
+    // Formatted duration for display/editing (MM:SS)
+    @State private var durationText: String = ""
 
     var body: some View {
         HStack(spacing: 12) {
@@ -557,51 +627,87 @@ private struct SetEntryRow: View {
                 }
             }
 
-            // Set type menu (long press or tap badge)
-            Menu {
-                ForEach(SetType.allCases, id: \.self) { type in
-                    Button {
-                        setEntry.setType = type
-                        try? context.save()
-                    } label: {
-                        Label(type.displayName, systemImage: type == setEntry.setType ? "checkmark" : "")
-                    }
+            if isCardio {
+                // ── Cardio: Duration + Level ────────────────────────────
+                HStack(spacing: 4) {
+                    Image(systemName: "clock")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    TextField("10:00", text: $durationText)
+                        .keyboardType(.numbersAndPunctuation)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 54)
+                        .textFieldStyle(.roundedBorder)
+                        .disabled(isDone)
+                        .onAppear { durationText = formatDuration(setEntry.durationSeconds) }
+                        .onChange(of: durationText) { _, v in
+                            setEntry.durationSeconds = parseDuration(v)
+                            try? context.save()
+                        }
+                    Text("min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-            } label: {
-                Text(setEntry.setType.displayName)
-                    .font(.caption2)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(setTypeColor(setEntry.setType).opacity(0.12))
-                    .foregroundStyle(setTypeColor(setEntry.setType))
-                    .clipShape(Capsule())
-            }
-            .buttonStyle(.plain)
 
-            // Weight
-            HStack(spacing: 4) {
-                TextField("0", value: $setEntry.weight, format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 54)
-                    .textFieldStyle(.roundedBorder)
+                HStack(spacing: 4) {
+                    Image(systemName: "speedometer")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Stepper(value: $setEntry.cardioLevel, in: 1...10) {
+                        Text("Lvl \(setEntry.cardioLevel)")
+                            .font(.caption.bold())
+                            .frame(width: 44, alignment: .trailing)
+                    }
                     .disabled(isDone)
-                Text(settings.weightUnit.rawValue)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+                    .onChange(of: setEntry.cardioLevel) { _, _ in try? context.save() }
+                }
+            } else {
+                // ── Strength: Set type menu + Weight + Reps ────────────
+                Menu {
+                    ForEach(SetType.allCases, id: \.self) { type in
+                        Button {
+                            setEntry.setType = type
+                            try? context.save()
+                        } label: {
+                            Label(type.displayName, systemImage: type == setEntry.setType ? "checkmark" : "")
+                        }
+                    }
+                } label: {
+                    Text(setEntry.setType.displayName)
+                        .font(.caption2)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(setTypeColor(setEntry.setType).opacity(0.12))
+                        .foregroundStyle(setTypeColor(setEntry.setType))
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
 
-            // Reps
-            HStack(spacing: 4) {
-                TextField("0", value: $setEntry.reps, format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 44)
-                    .textFieldStyle(.roundedBorder)
-                    .disabled(isDone)
-                Text("reps")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                // Weight
+                HStack(spacing: 4) {
+                    TextField("0", value: $setEntry.weight, format: .number)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 54)
+                        .textFieldStyle(.roundedBorder)
+                        .disabled(isDone)
+                    Text(settings.weightUnit.rawValue)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                // Reps
+                HStack(spacing: 4) {
+                    TextField("0", value: $setEntry.reps, format: .number)
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 44)
+                        .textFieldStyle(.roundedBorder)
+                        .disabled(isDone)
+                    Text("reps")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             Spacer()
@@ -638,6 +744,8 @@ private struct SetEntryRow: View {
         .onChange(of: setEntry.reps) { _, _ in try? context.save() }
     }
 
+    // MARK: Helpers
+
     private func setTypeColor(_ type: SetType) -> Color {
         switch type {
         case .warmup:  return .orange
@@ -645,6 +753,24 @@ private struct SetEntryRow: View {
         case .dropset: return .purple
         case .failure: return .red
         }
+    }
+
+    /// Format seconds to "MM:SS"
+    private func formatDuration(_ seconds: Int) -> String {
+        let m = seconds / 60
+        let s = seconds % 60
+        return String(format: "%d:%02d", m, s)
+    }
+
+    /// Parse "MM:SS" or plain minutes into seconds
+    private func parseDuration(_ text: String) -> Int {
+        let parts = text.split(separator: ":").map { Int($0) ?? 0 }
+        if parts.count == 2 {
+            return parts[0] * 60 + parts[1]
+        } else if parts.count == 1 {
+            return parts[0] * 60
+        }
+        return 0
     }
 
     private func markDone() {
@@ -659,7 +785,7 @@ private struct SetEntryRow: View {
         }
 
         // Set-completion notification
-        if UserSettings.shared.setCompletionNotificationsEnabled {
+        if !isCardio && UserSettings.shared.setCompletionNotificationsEnabled {
             NotificationManager.shared.scheduleSetCompletionNotification(
                 setNumber: setEntry.setNumber,
                 exerciseName: exerciseName,
@@ -698,6 +824,7 @@ private struct ExercisePickerForSession: View {
                     onSelect(ex)
                 } label: {
                     ExerciseRowView(exercise: ex)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }

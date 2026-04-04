@@ -9,6 +9,8 @@ struct TodayView: View {
     @Query(sort: \WorkoutTemplate.createdAt, order: .reverse) private var templates: [WorkoutTemplate]
     @Query(sort: \AttendanceRecord.date, order: .reverse) private var attendanceRecords: [AttendanceRecord]
 
+    private let settings = UserSettings.shared
+
     @State private var showingTemplatePicker = false
     @State private var activeSession: WorkoutSession?
     @State private var navigateToSession = false
@@ -32,6 +34,9 @@ struct TodayView: View {
     }
     private var totalVolumeToday: Double {
         finishedToday.reduce(0) { $0 + $1.totalVolume() }
+    }
+    private var totalCaloriesToday: Double {
+        finishedToday.reduce(0) { $0 + $1.estimatedCaloriesBurned }
     }
     private var totalDurationToday: TimeInterval {
         finishedToday.reduce(0) { $0 + $1.duration }
@@ -113,6 +118,7 @@ struct TodayView: View {
                 VStack(spacing: 20) {
                     heroCard
                     weeklyStreak
+                    ActivePlanHomeCard()
                     if !activeSessions.isEmpty { activeSessionsBanner }
                     startWorkoutSection
                     if !recentTemplates.isEmpty { recentTemplatesRow }
@@ -132,6 +138,9 @@ struct TodayView: View {
                 } else {
                     ActiveSessionView(session: session)
                 }
+            }
+            .navigationDestination(for: WorkoutPlan.self) { plan in
+                PlanDetailView(plan: plan)
             }
             .navigationDestination(isPresented: $navigateToSession) {
                 if let s = activeSession { ActiveSessionView(session: s) }
@@ -173,7 +182,11 @@ struct TodayView: View {
                     }
                     if totalVolumeToday > 0 {
                         HeroStatRow(icon: "dumbbell.fill", color: .purple,
-                                    text: "\(Int(totalVolumeToday)) kg total volume")
+                                    text: "\(Int(totalVolumeToday)) \(settings.weightUnit.rawValue) total volume")
+                    }
+                    if totalCaloriesToday > 0 {
+                        HeroStatRow(icon: "flame.fill", color: .orange,
+                                    text: "\(Int(totalCaloriesToday)) kcal burned")
                     }
                 }
             }
@@ -307,9 +320,16 @@ struct TodayView: View {
                         if totalVolumeToday > 0 {
                             Text("·")
                                 .foregroundStyle(.secondary)
-                            Text("\(Int(totalVolumeToday)) kg")
+                            Text("\(Int(totalVolumeToday)) \(settings.weightUnit.rawValue)")
                                 .font(.caption.bold())
                                 .foregroundStyle(.purple)
+                        }
+                        if totalCaloriesToday > 0 {
+                            Text("·")
+                                .foregroundStyle(.secondary)
+                            Text("\(Int(totalCaloriesToday)) kcal")
+                                .font(.caption.bold())
+                                .foregroundStyle(.orange)
                         }
                     }
                 }
@@ -645,7 +665,13 @@ private struct TodaySessionCard: View {
     private var volumeText: String {
         let v = session.totalVolume()
         guard v > 0 else { return "" }
-        return "\(Int(v)) kg"
+        return "\(Int(v)) \(UserSettings.shared.weightUnit.rawValue)"
+    }
+
+    private var caloriesText: String {
+        let c = session.estimatedCaloriesBurned
+        guard c > 0 else { return "" }
+        return "\(Int(c)) kcal"
     }
 
     private var setsCount: Int {
@@ -682,6 +708,9 @@ private struct TodaySessionCard: View {
                     }
                     if !volumeText.isEmpty {
                         StatChip(icon: "scalemass.fill", text: volumeText, color: .purple)
+                    }
+                    if !caloriesText.isEmpty {
+                        StatChip(icon: "flame.fill", text: caloriesText, color: .orange)
                     }
                 }
             }

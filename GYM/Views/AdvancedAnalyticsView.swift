@@ -48,6 +48,10 @@ struct AdvancedAnalyticsView: View {
             .reduce(0) { $0 + Double($1.weight) * Double($1.reps) }
     }
 
+    private var totalCalories: Double {
+        filteredSessions.reduce(0) { $0 + $1.estimatedCaloriesBurned }
+    }
+
     private var totalDuration: TimeInterval {
         filteredSessions.reduce(0) { $0 + $1.duration }
     }
@@ -240,6 +244,9 @@ struct AdvancedAnalyticsView: View {
             StatCard(value: formatVolume(totalVolume), label: "Total Volume", icon: "scalemass.fill", color: .orange)
             StatCard(value: formatDuration(totalDuration), label: "Total Time", icon: "clock.fill", color: .green)
             StatCard(value: "\(currentStreak)d", label: "Streak", icon: "flame.fill", color: .red)
+            if totalCalories > 0 {
+                StatCard(value: formatCalories(totalCalories), label: "kcal Burned", icon: "flame.fill", color: .orange)
+            }
         }
     }
 
@@ -262,6 +269,10 @@ struct AdvancedAnalyticsView: View {
 
     private func formatVolume(_ v: Double) -> String {
         v >= 1000 ? String(format: "%.1fk", v / 1000) : String(format: "%.0f", v)
+    }
+
+    private func formatCalories(_ c: Double) -> String {
+        c >= 1000 ? String(format: "%.1fk", c / 1000) : String(format: "%.0f", c)
     }
 
     private func formatDuration(_ t: TimeInterval) -> String {

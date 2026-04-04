@@ -119,6 +119,7 @@ struct TemplatesView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .contentShape(Rectangle())
                 .contextMenu {
                     Button {
                         startWorkout(from: template)
@@ -258,6 +259,7 @@ private struct TemplateCard: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(Color(.systemFill), lineWidth: 0.5)
         )
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 
@@ -279,6 +281,8 @@ struct TemplateRowView: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 
@@ -578,6 +582,7 @@ private struct ExercisePickerSheet: View {
                     onSelect(ex)
                 } label: {
                     ExerciseRowView(exercise: ex)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }

@@ -13,6 +13,7 @@ struct AddEditExerciseView: View {
     @State private var primaryMuscle = ""
     @State private var equipment = ""
     @State private var instructions = ""
+    @State private var exerciseType: ExerciseType = .strength
 
     // Media
     @State private var mediaItems: [MediaDraft] = []
@@ -31,8 +32,20 @@ struct AddEditExerciseView: View {
                 // MARK: Basic info
                 Section("Exercise Info") {
                     TextField("Name", text: $name)
-                    TextField("Primary Muscle (e.g. Chest)", text: $primaryMuscle)
-                    TextField("Equipment (e.g. Barbell)", text: $equipment)
+                    Picker("Type", selection: $exerciseType) {
+                        ForEach(ExerciseType.allCases, id: \.self) { type in
+                            Label(type.displayName, systemImage: type.systemImage)
+                                .tag(type)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    if exerciseType == .strength {
+                        TextField("Primary Muscle (e.g. Chest)", text: $primaryMuscle)
+                        TextField("Equipment (e.g. Barbell)", text: $equipment)
+                    } else {
+                        TextField("Category (e.g. Cardio)", text: $primaryMuscle)
+                        TextField("Equipment (e.g. Treadmill)", text: $equipment)
+                    }
                 }
 
                 Section("Instructions") {
@@ -126,6 +139,7 @@ struct AddEditExerciseView: View {
         primaryMuscle = ex.primaryMuscle
         equipment = ex.equipment
         instructions = ex.instructions
+        exerciseType = ex.exerciseType
         mediaItems = ex.media.sorted { $0.order < $1.order }.map { m in
             MediaDraft(originalId: m.id, type: m.type, value: m.value)
         }
@@ -157,6 +171,7 @@ struct AddEditExerciseView: View {
             ex.primaryMuscle = primaryMuscle.trimmingCharacters(in: .whitespaces)
             ex.equipment = equipment.trimmingCharacters(in: .whitespaces)
             ex.instructions = instructions.trimmingCharacters(in: .whitespaces)
+            ex.exerciseType = exerciseType
 
             // Remove old media that was deleted
             let keepIds = Set(mediaItems.compactMap { $0.originalId })
@@ -172,7 +187,8 @@ struct AddEditExerciseView: View {
                 primaryMuscle: primaryMuscle.trimmingCharacters(in: .whitespaces),
                 equipment: equipment.trimmingCharacters(in: .whitespaces),
                 instructions: instructions.trimmingCharacters(in: .whitespaces),
-                isUserCreated: true
+                isUserCreated: true,
+                exerciseType: exerciseType
             )
             context.insert(ex)
         }

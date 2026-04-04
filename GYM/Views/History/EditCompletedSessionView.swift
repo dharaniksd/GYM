@@ -95,8 +95,13 @@ struct EditCompletedSessionView: View {
         se.session = session
         se.exercise = exercise
         context.insert(se)
-        // Add one default set
-        let entry = SetEntry(setNumber: 1, reps: 10, weight: 0)
+        // Add one default set — cardio: 10 min level 5, strength: 10 reps 0 kg
+        let entry: SetEntry
+        if exercise.isCardio {
+            entry = SetEntry(setNumber: 1, reps: 0, weight: 0, durationSeconds: 600, cardioLevel: 5)
+        } else {
+            entry = SetEntry(setNumber: 1, reps: 10, weight: 0)
+        }
         entry.sessionExercise = se
         context.insert(entry)
         try? context.save()
@@ -122,10 +127,12 @@ private struct EditableExerciseSection: View {
     @Bindable var sessionExercise: SessionExercise
     @Environment(\.modelContext) private var context
 
+    private var isCardio: Bool { sessionExercise.exercise?.isCardio ?? false }
+
     var body: some View {
         Section {
             ForEach(sessionExercise.sortedSets) { setEntry in
-                EditableSetRow(setEntry: setEntry)
+                EditableSetRow(setEntry: setEntry, isCardio: isCardio)
             }
             .onDelete { indices in
                 for i in indices {
@@ -146,6 +153,15 @@ private struct EditableExerciseSection: View {
             HStack {
                 Text(sessionExercise.exercise?.name ?? "Exercise")
                     .textCase(.none)
+                if isCardio {
+                    Image(systemName: "heart.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.pink)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
+                        .background(Color.pink.opacity(0.12))
+                        .clipShape(Capsule())
+                }
                 Spacer()
                 Button(role: .destructive) {
                     context.delete(sessionExercise)
@@ -162,9 +178,16 @@ private struct EditableExerciseSection: View {
 
     private func addSet() {
         let nextNumber = (sessionExercise.sets.map { $0.setNumber }.max() ?? 0) + 1
-        let prevWeight = sessionExercise.sortedSets.last?.weight ?? 0
-        let prevReps = sessionExercise.sortedSets.last?.reps ?? 10
-        let entry = SetEntry(setNumber: nextNumber, reps: prevReps, weight: prevWeight)
+        let entry: SetEntry
+        if isCardio {
+            let prevDuration = sessionExercise.sortedSets.last?.durationSeconds ?? 600
+            let prevLevel    = sessionExercise.sortedSets.last?.cardioLevel ?? 5
+            entry = SetEntry(setNumber: nextNumber, durationSeconds: prevDuration, cardioLevel: prevLevel)
+        } else {
+            let prevWeight = sessionExercise.sortedSets.last?.weight ?? 0
+            let prevReps   = sessionExercise.sortedSets.last?.reps ?? 10
+            entry = SetEntry(setNumber: nextNumber, reps: prevReps, weight: prevWeight)
+        }
         entry.sessionExercise = sessionExercise
         context.insert(entry)
         try? context.save()
@@ -176,7 +199,9 @@ private struct EditableExerciseSection: View {
 private struct EditableSetRow: View {
     @Bindable var setEntry: SetEntry
     @Environment(\.modelContext) private var context
+    let isCardio: Bool
     @State private var settings = UserSettings.shared
+    @State private var durationText: String = ""
 
     var body: some View {
         HStack(spacing: 12) {
@@ -185,32 +210,80 @@ private struct EditableSetRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 48, alignment: .leading)
 
-            // Weight
-            HStack(spacing: 4) {
-                TextField("0", value: $setEntry.weight, format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 60)
-                    .textFieldStyle(.roundedBorder)
-                Text(settings.weightUnit.rawValue)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            if isCardio {
+                // Duration (MM:SS)
+                HStack(spacing: 4) {
+                    Image(systemName: "clock")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    TextField("10:00", text: $durationText)
+                        .keyboardType(.numbersAndPunctuation)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 60)
+                        .textFieldStyle(.roundedBorder)
+                        .onAppear { durationText = formatDuration(setEntry.durationSeconds) }
+                        .onChange(of: durationText) { _, v in
+                            setEntry.durationSeconds = parseDuration(v)
+                            try? context.save()
+                        }
+                    Text("min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
 
-            // Reps
-            HStack(spacing: 4) {
-                TextField("0", value: $setEntry.reps, format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 50)
-                    .textFieldStyle(.roundedBorder)
-                Text("reps")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                // Level stepper
+                HStack(spacing: 4) {
+                    Image(systemName: "speedometer")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Stepper(value: $setEntry.cardioLevel, in: 1...10) {
+                        Text("Lvl \(setEntry.cardioLevel)")
+                            .font(.caption.bold())
+                            .frame(width: 44, alignment: .trailing)
+                    }
+                    .onChange(of: setEntry.cardioLevel) { _, _ in try? context.save() }
+                }
+            } else {
+                // Weight
+                HStack(spacing: 4) {
+                    TextField("0", value: $setEntry.weight, format: .number)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 60)
+                        .textFieldStyle(.roundedBorder)
+                    Text(settings.weightUnit.rawValue)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                // Reps
+                HStack(spacing: 4) {
+                    TextField("0", value: $setEntry.reps, format: .number)
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 50)
+                        .textFieldStyle(.roundedBorder)
+                    Text("reps")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .onChange(of: setEntry.weight) { _, _ in try? context.save() }
-        .onChange(of: setEntry.reps) { _, _ in try? context.save() }
+        .onChange(of: setEntry.reps)   { _, _ in try? context.save() }
+    }
+
+    private func formatDuration(_ seconds: Int) -> String {
+        let m = seconds / 60
+        let s = seconds % 60
+        return String(format: "%d:%02d", m, s)
+    }
+
+    private func parseDuration(_ text: String) -> Int {
+        let parts = text.split(separator: ":").map { Int($0) ?? 0 }
+        if parts.count == 2 { return parts[0] * 60 + parts[1] }
+        if parts.count == 1 { return parts[0] * 60 }
+        return 0
     }
 }
 
@@ -235,6 +308,7 @@ private struct EditSessionExercisePicker: View {
                     onSelect(ex)
                 } label: {
                     ExerciseRowView(exercise: ex)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }

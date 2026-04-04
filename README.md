@@ -1,123 +1,84 @@
-# GYM – Workout Tracker
+# GYM – Comprehensive Workout Tracker
 
-A native iOS + iPadOS workout-tracking app built with **SwiftUI** and **SwiftData**.
-
----
-
-## Features
-
-| Feature | Details |
-|---|---|
-| **Exercise Library** | 10 predefined exercises (with images + YouTube demo videos). Users can add, edit, and delete their own exercises. |
-| **Exercise Media** | Supports external image URLs, user-uploaded local images (PhotosPicker → Documents/), and embedded YouTube videos via WKWebView. |
-| **YouTube Embed** | Uses `youtube-nocookie.com/embed/{videoId}`. Graceful fallback to "Open in YouTube" when embed fails. Includes a helper to extract video IDs from pasted URLs. |
-| **Workout Templates** | Create named routines (e.g., "Push Day") with exercises and default sets/reps. |
-| **Daily Logging** | Start a workout from a template or a quick-start. Log sets with weight (kg) and reps. Built-in session timer. |
-| **History** | Past sessions grouped by date with exercise + set detail view. |
-| **iPad Support** | `NavigationSplitView` sidebar on iPad; standard navigation stack on iPhone. |
-| **iCloud Backup** | Local-first SwiftData storage. Data is automatically included in iCloud device backups—no account required. |
-| **Settings** | Explains backup behavior and privacy. |
+Welcome to the **GYM App**, a robust and natively built iOS/iPadOS workout-tracking application. This document provides a complete guide to the features, architecture, and design of the application to help users and developers understand its capabilities immediately upon opening the repository.
 
 ---
 
-## Requirements
+## 1. Feature Previews & Capabilities
 
-| Requirement | Version |
-|---|---|
-| iOS / iPadOS | 17.0+ |
-| Xcode | 15.4+ |
-| Swift | 5.9+ |
-| macOS (build machine) | Ventura 13+ |
+The GYM app is designed to provide everything a fitness enthusiast needs, from planning workouts to tracking progress and integrating with external health devices.
+
+### A. Workout Planning & Libraries
+- **Exercise Library:** Comes with a built-in repository of exercises (with images, videos, muscle groups, and equipment details). Users can add custom exercises, attach their own local or remote images, and embed YouTube demonstration videos.
+- **Workout Templates & Plans:** Users can construct flexible workout routines ("Templates" like "Push Day") or enroll in multi-week structured "Workout Plans".
+- **AI Analytics Service:** Includes an `AIWorkoutAnalysisService` to provide smart insights and potential workout plans based on past performance.
+
+### B. Session Tracking
+- **Active Session Logging:** Start workouts from scratch (Quick Start) or based on a Template.
+- **Live Tracking:** Log sets, reps, and weights (in kg/lbs) during the workout in real-time. Features a built-in session timer.
+- **Exercise Previews:** Interactive bottom sheets during active sessions (powered by `ExercisePreviewSheet`) guide the user on how to perform the current exercise, including step-by-step instructions and looping media/animations.
+
+### C. History & Analytics
+- **Detailed History:** Past workouts are logged and grouped by date. Users can review exact sets, duration, and volume lifted.
+- **Advanced Analytics & Personal Records:** Dedicated views to visualize lifting progress over time, track 1-Rep Maxes, and celebrate Personal Records (PRs).
+- **Calorie & Effort Tracking:** Integrated `CalorieBurnCalculator` estimates energy expenditure based on session intensity and duration.
+
+### D. Health & Ecosystem Integration
+- **Apple Health (HealthKit):** Syncs workout data (calories burned, duration, heart rate) bi-directionally with Apple Health via `HealthKitManager`.
+- **Renpho Smart Scale Integration:** Pulls body metrics directly from Renpho scales via `RenphoHealthManager`.
+- **Apple Watch Companion:** Seamless synchronization with the Apple Watch using `WatchConnectivityManager`, allowing users to track sets and heart rate from their wrists.
+- **Data Export:** Built-in `WorkoutDataExporter` lets users export their historical data in standard formats.
+
+---
+
+## 2. Technical Architecture & Design
+
+The app is built using modern Apple frameworks to ensure high performance and seamless integration with the Apple ecosystem.
+
+### A. Core Technologies
+- **UI Framework:** **SwiftUI** for building reactive and fluid user interfaces across iOS and iPadOS.
+- **Data Persistence:** **SwiftData** (Apple's modern wrapper over SQLite / Core Data). It provides local-first, blazing-fast data access with automatic iCloud Sync potential.
+- **Device Support:** Fully adaptive layout. Uses `NavigationSplitView` on iPad for sidebar navigation and standard `NavigationStack` on iPhone.
+
+### B. Data Models
+The domain is modeled cleanly with SwiftData:
+- `Exercise`: Defines an exercise (name, muscle, equipment, instructions).
+- `ExerciseMedia`: Defines visual aids (supports local paths, remote URLs, and YouTube IDs).
+- `WorkoutTemplate` & `TemplateItem`: Define reusable routines.
+- `WorkoutSession`, `SessionExercise`, & `SetEntry`: The core triad for tracking an active or completed workout.
+- `WorkoutGoal` & `WorkoutPlan`: Manage long-term fitness objectives.
+
+### C. Services & Helpers
+The `Helpers` directory contains modular single-responsibility services:
+- **`MediaHelper` / `YouTubeHelper` / `CachedAsyncImage`:** Manage efficient media loading and display (including WKWebView for YouTube embeds).
+- **`HealthKitManager` / `RenphoHealthManager`:** Handle required permissions and background syncing for third-party health metrics.
+- **`AppLogger` & `AppError`:** Standardized logging and error tracking for robust debugging.
+
+---
+
+## 3. User Experience (UX) Philosophy
+
+1. **Frictionless Logging:** The UI during an active session is built to be usable with sweaty hands. Tap a checkbox to finish a set, easily duplicate previous sets, and view previous session history right inline.
+2. **Visual Guidance:** Every exercise card and preview prominently features visual guidance (images or videos) to ensure proper form.
+3. **Local-First & Private:** Data belongs to the user. Core data is local to the device and only synced securely via the user's personal iCloud account. Health data interactions are completely governed by strict HealthKit privacy policies.
+
+Explore the source code to dive deeper, starting at `GYMApp.swift` to see the initialization phase, and navigating through `Views/` for a look at the SwiftUI composition.
 
 ---
 
 ## Build & Run
 
-1. **Clone the repository**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/dharani-ksd/GYM.git
    cd GYM
    ```
-
-2. **Open in Xcode**
-   ```bash
-   open GYM.xcodeproj
-   ```
-
-3. **Select a target**
-   - Choose an **iPhone** or **iPad** simulator (iOS 17+), or a connected device.
-
-4. **Build & Run**
-   - Press **⌘R** (or click the ▶ button).
-   - Seed data (10 exercises + 3 templates) is inserted on first launch.
-
-> **No CocoaPods, SPM packages, or additional setup is required.** All dependencies are Apple frameworks (SwiftUI, SwiftData, PhotosUI, WebKit).
+2. **Open in Xcode:** `open GYM.xcodeproj`
+3. **Build & Run (⌘R):** Setup an iOS 17+ Simulator or connected device.
 
 ---
 
-## Project Structure
+## Author
 
-```
-GYM/
-├── GYM.xcodeproj/
-└── GYM/
-    ├── GYMApp.swift              – App entry point, ModelContainer setup
-    ├── SeedData.swift            – Inserts predefined exercises & templates on first launch
-    ├── Models/
-    │   ├── Exercise.swift
-    │   ├── ExerciseMedia.swift   – Supports local image, remote image, YouTube video
-    │   ├── WorkoutTemplate.swift
-    │   ├── TemplateItem.swift
-    │   ├── WorkoutSession.swift
-    │   ├── SessionExercise.swift
-    │   └── SetEntry.swift
-    ├── Views/
-    │   ├── RootView.swift        – NavigationSplitView (iPad sidebar / iPhone stack)
-    │   ├── Today/
-    │   │   └── TodayView.swift   – Start workout (quick or from template)
-    │   ├── Exercises/
-    │   │   ├── ExercisesView.swift
-    │   │   ├── ExerciseDetailView.swift
-    │   │   └── AddEditExerciseView.swift
-    │   ├── Templates/
-    │   │   └── TemplatesView.swift  – Includes TemplateDetailView & AddEditTemplateView
-    │   ├── Session/
-    │   │   └── ActiveSessionView.swift
-    │   ├── History/
-    │   │   ├── HistoryView.swift
-    │   │   └── SessionDetailView.swift
-    │   └── Settings/
-    │       └── SettingsView.swift
-    ├── Helpers/
-    │   ├── YouTubeHelper.swift   – Extract videoId from any YouTube URL format
-    │   └── MediaHelper.swift     – Save/load images from app Documents directory
-    ├── WebView/
-    │   └── YouTubeWebView.swift  – WKWebView wrapper + fallback UI
-    └── Assets.xcassets/
-```
-
----
-
-## Data Persistence & iCloud Backup
-
-All data is stored **locally** using **SwiftData** (backed by SQLite). No cloud account is required.
-
-If the user has **iCloud Backup** enabled (`Settings → [Your Name] → iCloud → iCloud Backup`), the app's data and uploaded media files are automatically included in every device backup.
-
-To restore: sign into the same Apple ID on a new/reset device and restore from iCloud Backup.
-
----
-
-## Adding Your Own Exercises
-
-1. Open the **Exercises** tab.
-2. Tap **+** → fill in name, muscle group, equipment, instructions.
-3. Attach images: pick from Photos or paste a remote URL.
-4. Add a YouTube demo: paste any YouTube URL (the app extracts the video ID automatically).
-5. Save.
-
----
-
-## License
-
-This project is released for personal use. Exercise video IDs link to YouTube via the official embed player; all videos remain the property of their respective owners.
+- **Dharani K S**
+- GitHub: [dharani-ksd](https://github.com/dharani-ksd) & [dharaniksd](https://github.com/dharaniksd)
