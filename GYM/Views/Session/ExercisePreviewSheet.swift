@@ -207,13 +207,18 @@ private struct PreviewImageView: View {
                     .resizable()
                     .scaledToFill()
                     .clipped()
-            } else if media.type == .remoteImage {
-                CachedAsyncImage(url: URL(string: media.value)) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFill().clipped()
-                    default:
-                        Color(.systemGray5)
+            } else if media.type == .remoteImage, let url = URL(string: media.value) {
+                if url.isGIF {
+                    AnimatedGIFView(url: url, contentMode: .scaleAspectFit)
+                        .background(Color(.secondarySystemFill))
+                } else {
+                    CachedAsyncImage(url: url) { phase in
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill().clipped()
+                        default:
+                            Color(.systemGray5)
+                        }
                     }
                 }
             } else {

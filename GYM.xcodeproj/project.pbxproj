@@ -69,6 +69,7 @@
         CC0017017017017017017017 /* PlanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0017017017017017017017 /* PlanDetailView.swift */; };
         CC0018018018018018018018 /* PlanWeekDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0018018018018018018018 /* PlanWeekDetailView.swift */; };
         CC0019019019019019019019 /* ActivePlanHomeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0019019019019019019019 /* ActivePlanHomeCard.swift */; };
+        CC0022022022022022022022 /* GIFImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0022022022022022022022 /* GIFImageView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -135,6 +136,7 @@
         DD0017017017017017017017 /* PlanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDetailView.swift; sourceTree = "<group>"; };
         DD0018018018018018018018 /* PlanWeekDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWeekDetailView.swift; sourceTree = "<group>"; };
         DD0019019019019019019019 /* ActivePlanHomeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivePlanHomeCard.swift; sourceTree = "<group>"; };
+        DD0022022022022022022022 /* GIFImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFImageView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -275,6 +277,7 @@
                 5A1B2C3D4E5F6A7B8C9D0E1E /* ImportManager.swift */,
                 AA0006006006006006006006 /* AIWorkoutAnalysisService.swift */,
                 DD0011011011011011011011 /* CalorieBurnCalculator.swift */,
+                DD0022022022022022022022 /* GIFImageView.swift */,
             );
             path = Helpers;
             sourceTree = "<group>";
@@ -457,6 +460,7 @@
                 BB0006006006006006006006 /* AIWorkoutAnalysisService.swift in Sources */,
                 BB0007007007007007007007 /* PlateCalculatorView.swift in Sources */,
                 BB0008008008008008008008 /* HeaderStylesPreview.swift in Sources */,
+                CC0022022022022022022022 /* GIFImageView.swift in Sources */,
                 CC0010010010010010010010 /* ExercisePreviewSheet.swift in Sources */,
                 CC0011011011011011011011 /* CalorieBurnCalculator.swift in Sources */,
                 CC0012012012012012012012 /* DefaultPlansBuilder.swift in Sources */,

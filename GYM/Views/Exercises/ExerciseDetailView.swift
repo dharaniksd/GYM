@@ -101,17 +101,24 @@ private struct ExerciseDetailImageView: View {
         switch media.type {
         case .remoteImage:
             if let url = URL(string: media.value) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFill()
-                    case .failure:
-                        brokenImageView
-                    default:
-                        ProgressView()
+                if url.isGIF {
+                    AnimatedGIFView(url: url, contentMode: .scaleAspectFit)
+                        .frame(maxWidth: .infinity)
+                        .background(Color(.secondarySystemFill))
+                } else {
+                    CachedAsyncImage(url: url) { phase in
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill()
+                        case .failure:
+                            brokenImageView
+                        default:
+                            ProgressView()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
                     }
+                    .clipped()
                 }
-                .clipped()
             } else {
                 brokenImageView
             }

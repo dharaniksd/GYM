@@ -297,7 +297,7 @@ private struct ModernExerciseRow: View {
         HStack(spacing: 12) {
             // Thumbnail / icon
             Group {
-                if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
+                if let first = exercise.bestThumbnailMedia {
                     ExerciseThumbnailView(media: first)
                 } else {
                     ExerciseAnimationView(exercise: exercise, size: 48)
@@ -381,7 +381,7 @@ struct ExerciseRowView: View {
     var body: some View {
         HStack(spacing: 12) {
             Group {
-                if let first = exercise.media.first(where: { $0.type == .remoteImage || $0.type == .localImage }) {
+                if let first = exercise.bestThumbnailMedia {
                     ExerciseThumbnailView(media: first)
                 } else {
                     ExerciseAnimationView(exercise: exercise, size: 48)
@@ -446,12 +446,20 @@ struct ExerciseThumbnailView: View {
             switch media.type {
             case .remoteImage:
                 if let url = URL(string: media.value) {
-                    AsyncImage(url: url) { phase in
-                        switch phase {
-                        case .success(let img):
-                            img.resizable().scaledToFill()
-                        default:
-                            placeholderIcon
+                    if url.isGIF {
+                        AnimatedGIFView(url: url, contentMode: .scaleAspectFill)
+                    } else {
+                        CachedAsyncImage(url: url) { phase in
+                            switch phase {
+                            case .success(let img):
+                                img.resizable()
+                                    .scaledToFill()
+                            case .failure:
+                                placeholderIcon
+                            default:
+                                ProgressView()
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            }
                         }
                     }
                 } else {
@@ -471,6 +479,8 @@ struct ExerciseThumbnailView: View {
             }
         }
         .frame(width: 48, height: 48)
+        .background(Color(.secondarySystemFill))
+        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 

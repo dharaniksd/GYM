@@ -76,4 +76,19 @@ final class Exercise {
         }
         return errors
     }
+
+    /// Returns the best image media for thumbnails.
+    /// Prefers GIF images (animated), then other images, sorted by order.
+    var bestThumbnailMedia: ExerciseMedia? {
+        let imageMedia = media
+            .filter { $0.type == .remoteImage || $0.type == .localImage }
+            .sorted { $0.order < $1.order }
+
+        // Prefer a GIF for animated thumbnails
+        if let gif = imageMedia.first(where: { $0.value.lowercased().hasSuffix(".gif") }) {
+            return gif
+        }
+        // Fall back to any image media
+        return imageMedia.first
+    }
 }
