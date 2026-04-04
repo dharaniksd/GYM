@@ -16,6 +16,7 @@ struct ActiveSessionView: View {
     @State private var elapsedSeconds = 0
     @State private var timer: Timer?
     @State private var showingFinishConfirm = false
+    @State private var showingCancelConfirm = false
     @State private var showingPlateCalculator = false
     @State private var previewRequest: ExercisePreviewRequest?
 
@@ -143,7 +144,13 @@ struct ActiveSessionView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { cancelSession() }
+                Button("Cancel") {
+                    if session.sessionExercises.isEmpty {
+                        cancelSession()
+                    } else {
+                        showingCancelConfirm = true
+                    }
+                }
                     .foregroundStyle(.red)
             }
             ToolbarItem(placement: .primaryAction) {
@@ -175,6 +182,12 @@ struct ActiveSessionView: View {
         .confirmationDialog("Finish Workout?", isPresented: $showingFinishConfirm, titleVisibility: .visible) {
             Button("Finish") { finishSession() }
             Button("Cancel", role: .cancel) {}
+        }
+        .alert("Discard Workout?", isPresented: $showingCancelConfirm) {
+            Button("Discard", role: .destructive) { cancelSession() }
+            Button("Keep Working", role: .cancel) {}
+        } message: {
+            Text("You have logged exercises in this workout. Are you sure you want to discard all your progress?")
         }
         .onAppear { startTimer() }
         .onDisappear { stopTimer() }
