@@ -12,6 +12,10 @@ final class WorkoutSession {
     @Attribute var estimatedCaloriesBurned: Double = 0.0
 
     var template: WorkoutTemplate?
+    /// ID of the WorkoutPlan this session was started from (nil for free workouts)
+    var sourcePlanId: UUID?
+    /// ID of the PlanDay this session was started from (nil for free workouts)
+    var sourcePlanDayId: UUID?
     @Relationship(deleteRule: .cascade) var sessionExercises: [SessionExercise]
 
     /// The edit window in hours after completing a workout (48 hours).

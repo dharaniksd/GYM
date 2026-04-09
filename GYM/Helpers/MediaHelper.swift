@@ -31,7 +31,9 @@ enum MediaHelper {
             try data.write(to: fileURL)
             return fileName
         } catch {
+            #if DEBUG
             print("MediaHelper: failed to save image – \(error)")
+            #endif
             return nil
         }
     }

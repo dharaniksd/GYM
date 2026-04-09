@@ -8,12 +8,35 @@ struct ActivePlanHomeCard: View {
     @Query(filter: #Predicate<WorkoutPlan> { $0.isActive == true })
     private var activePlans: [WorkoutPlan]
 
+    @State private var logDay: PlanDay? = nil
+
     var body: some View {
         if let plan = activePlans.first {
-            NavigationLink(value: plan) {
-                cardContent(plan: plan)
+            VStack(spacing: 0) {
+                NavigationLink(value: plan) {
+                    cardContent(plan: plan)
+                }
+                .buttonStyle(.plain)
+
+                // "Log Today's Workout" CTA — shown below the card when a training day is scheduled
+                if let today = plan.todayScheduledDay, !today.isRestDay, !today.exercises.isEmpty {
+                    Button {
+                        logDay = today
+                    } label: {
+                        Label("Log Today's Workout", systemImage: "play.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 11)
+                            .foregroundStyle(.white)
+                            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 8)
+                }
             }
-            .buttonStyle(.plain)
+            .sheet(item: $logDay) { day in
+                PlanWorkoutLogView(plan: plan, planDay: day)
+            }
         }
     }
 

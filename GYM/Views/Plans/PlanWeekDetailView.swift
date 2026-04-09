@@ -3,7 +3,10 @@ import SwiftUI
 // MARK: - PlanWeekDetailView
 
 struct PlanWeekDetailView: View {
+    let plan: WorkoutPlan
     let week: PlanWeek
+
+    @State private var logDay: PlanDay? = nil
 
     var body: some View {
         List {
@@ -58,6 +61,15 @@ struct PlanWeekDetailView: View {
                         ForEach(day.exercises.sorted { $0.order < $1.order }) { ex in
                             ExerciseEntryRow(entry: ex)
                         }
+                        // Log button
+                        Button {
+                            logDay = day
+                        } label: {
+                            Label("Log This Workout", systemImage: "play.circle.fill")
+                                .frame(maxWidth: .infinity)
+                                .foregroundStyle(.white)
+                        }
+                        .listRowBackground(Color.accentColor)
                     }
                 } header: {
                     HStack(spacing: 8) {
@@ -75,6 +87,9 @@ struct PlanWeekDetailView: View {
         .listStyle(.insetGrouped)
         .navigationTitle("Week \(week.weekNumber)")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $logDay) { day in
+            PlanWorkoutLogView(plan: plan, planDay: day)
+        }
     }
 }
 

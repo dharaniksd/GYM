@@ -20,7 +20,9 @@ final class NotificationManager {
                 .requestAuthorization(options: [.alert, .sound, .badge])
             await MainActor.run { isAuthorized = granted }
         } catch {
+            #if DEBUG
             print("Notification permission error: \(error.localizedDescription)")
+            #endif
         }
     }
 
@@ -53,7 +55,9 @@ final class NotificationManager {
 
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
+                #if DEBUG
                 print("Failed to schedule rest timer notification: \(error.localizedDescription)")
+                #endif
             }
         }
     }
@@ -94,7 +98,9 @@ final class NotificationManager {
         )
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
+                #if DEBUG
                 print("Failed to schedule set completion notification: \(error.localizedDescription)")
+                #endif
             }
         }
     }
@@ -125,7 +131,9 @@ final class NotificationManager {
             )
             UNUserNotificationCenter.current().add(request) { error in
                 if let error = error {
+                    #if DEBUG
                     print("Failed to schedule workout reminder for day \(day): \(error.localizedDescription)")
+                    #endif
                 }
             }
         }
@@ -200,7 +208,11 @@ final class NotificationManager {
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
         let request = UNNotificationRequest(identifier: "weekly_summary", content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request) { error in
-            if let error = error { print("Weekly summary schedule error: \(error)") }
+            if let error = error {
+                #if DEBUG
+                print("Weekly summary schedule error: \(error)")
+                #endif
+            }
         }
     }
 
@@ -225,7 +237,11 @@ final class NotificationManager {
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         let request = UNNotificationRequest(identifier: "inactivity_reminder", content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request) { error in
-            if let error = error { print("Inactivity reminder schedule error: \(error)") }
+            if let error = error {
+                #if DEBUG
+                print("Inactivity reminder schedule error: \(error)")
+                #endif
+            }
         }
     }
 

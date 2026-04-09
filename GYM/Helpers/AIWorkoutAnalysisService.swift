@@ -294,8 +294,6 @@ final class AIWorkoutAnalysisService {
     private func buildInsights(from sessions: [WorkoutSession], settings: UserSettings) -> [WorkoutInsight] {
         var insights: [WorkoutInsight] = []
 
-        let unit = settings.weightUnit.rawValue
-
         // --- Streak ---
         let streak = currentStreak(sessions: sessions)
         if streak >= 7 {

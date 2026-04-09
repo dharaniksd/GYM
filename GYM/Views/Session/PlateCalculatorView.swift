@@ -239,7 +239,7 @@ private struct BarVisualizationView: View {
         case 25, 45: return .red
         case 20, 35: return .blue
         case 15:     return .yellow
-        case 10, 25: return .green
+        case 10:     return .green
         case 5:      return Color(.systemGray4)
         default:     return Color(.systemGray5)
         }

@@ -52,29 +52,54 @@ class HealthKitManager: NSObject, ObservableObject {
         totalVolume: Double
     ) {
         guard isAuthorized else { return }
-        
-        let metadata: [String: Any] = [
-            HKMetadataKeyWorkoutBrandName: "FitSync",
-            "exerciseCount": exerciseCount,
-            "totalVolume": totalVolume
-        ]
-        
-        let workout = HKWorkout(
-            activityType: .traditionalStrengthTraining,
-            start: date,
-            end: Date(timeInterval: duration, since: date),
-            duration: duration,
-            totalEnergyBurned: HKQuantity(unit: .kilocalorie(), doubleValue: calories),
-            totalDistance: nil,
-            metadata: metadata
+
+        let startDate = date
+        let endDate = Date(timeInterval: duration, since: date)
+
+        let workoutConfig = HKWorkoutConfiguration()
+        workoutConfig.activityType = .traditionalStrengthTraining
+
+        let builder = HKWorkoutBuilder(
+            healthStore: healthStore,
+            configuration: workoutConfig,
+            device: .local()
         )
-        
-        healthStore.save(workout) { [weak self] success, error in
-            Task { @MainActor in
-                if !success, let error = error {
-                    self?.syncError = "Failed to save workout: \(error.localizedDescription)"
-                } else {
-                    self?.syncError = nil
+
+        let energySample = HKQuantitySample(
+            type: HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned)!,
+            quantity: HKQuantity(unit: .kilocalorie(), doubleValue: calories),
+            start: startDate,
+            end: endDate
+        )
+
+        let weakSelf = self
+
+        builder.beginCollection(withStart: startDate) { success, error in
+            guard success else {
+                Task { @MainActor in
+                    weakSelf.syncError = "Failed to begin workout collection: \(error?.localizedDescription ?? "unknown")"
+                }
+                return
+            }
+
+            builder.add([energySample]) { _, _ in }
+
+            builder.endCollection(withEnd: endDate) { success, error in
+                guard success else {
+                    Task { @MainActor in
+                        weakSelf.syncError = "Failed to end workout collection: \(error?.localizedDescription ?? "unknown")"
+                    }
+                    return
+                }
+
+                builder.finishWorkout { _, error in
+                    Task { @MainActor in
+                        if let error = error {
+                            weakSelf.syncError = "Failed to save workout: \(error.localizedDescription)"
+                        } else {
+                            weakSelf.syncError = nil
+                        }
+                    }
                 }
             }
         }

@@ -38,7 +38,7 @@ struct FitSyncApp: App {
         } catch {
             // Schema migration failed — delete the old store and start fresh.
             // This only happens after adding new model properties during development.
-            print("⚠️ SwiftData migration failed, recreating store: \(error)")
+            print("⚠️ SwiftData migration failed, recreating store: \(error)")  // captured by AppLogger in debug
             let storeURL = modelConfiguration.url
             try? FileManager.default.removeItem(at: storeURL)
             for ext in ["-wal", "-shm"] {

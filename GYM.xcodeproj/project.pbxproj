@@ -69,6 +69,7 @@
         CC0017017017017017017017 /* PlanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0017017017017017017017 /* PlanDetailView.swift */; };
         CC0018018018018018018018 /* PlanWeekDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0018018018018018018018 /* PlanWeekDetailView.swift */; };
         CC0019019019019019019019 /* ActivePlanHomeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0019019019019019019019 /* ActivePlanHomeCard.swift */; };
+        CC0020020020020020020020 /* PlanWorkoutLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0020020020020020020020 /* PlanWorkoutLogView.swift */; };
         CC0022022022022022022022 /* GIFImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0022022022022022022022 /* GIFImageView.swift */; };
 /* End PBXBuildFile section */
 
@@ -136,6 +137,7 @@
         DD0017017017017017017017 /* PlanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDetailView.swift; sourceTree = "<group>"; };
         DD0018018018018018018018 /* PlanWeekDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWeekDetailView.swift; sourceTree = "<group>"; };
         DD0019019019019019019019 /* ActivePlanHomeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivePlanHomeCard.swift; sourceTree = "<group>"; };
+        DD0020020020020020020020 /* PlanWorkoutLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWorkoutLogView.swift; sourceTree = "<group>"; };
         DD0022022022022022022022 /* GIFImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFImageView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -336,6 +338,7 @@
                 DD0017017017017017017017 /* PlanDetailView.swift */,
                 DD0018018018018018018018 /* PlanWeekDetailView.swift */,
                 DD0019019019019019019019 /* ActivePlanHomeCard.swift */,
+                DD0020020020020020020020 /* PlanWorkoutLogView.swift */,
             );
             path = Plans;
             sourceTree = "<group>";
@@ -471,6 +474,7 @@
                 CC0017017017017017017017 /* PlanDetailView.swift in Sources */,
                 CC0018018018018018018018 /* PlanWeekDetailView.swift in Sources */,
                 CC0019019019019019019019 /* ActivePlanHomeCard.swift in Sources */,
+                CC0020020020020020020020 /* PlanWorkoutLogView.swift in Sources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };

@@ -12,6 +12,7 @@ struct PlanDetailView: View {
     @State private var showingStopConfirm = false
     @State private var startDate = Date()
     @State private var showAllWeeks = false
+    @State private var logDay: PlanDay? = nil   // non-nil → sheet opens
 
     var body: some View {
         List {
@@ -116,6 +117,16 @@ struct PlanDetailView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
+
+                                Button {
+                                    logDay = today
+                                } label: {
+                                    Label("Start Today's Workout", systemImage: "play.circle.fill")
+                                        .frame(maxWidth: .infinity)
+                                        .foregroundStyle(.white)
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                             }
                         }
                         .padding(.vertical, 4)
@@ -140,10 +151,11 @@ struct PlanDetailView: View {
             // Weekly Schedule
             if !plan.weeks.isEmpty {
                 Section {
-                    let weeksToShow = showAllWeeks ? plan.weeks : Array(plan.weeks.sorted { $0.weekNumber < $1.weekNumber }.prefix(8))
-                    ForEach(weeksToShow.sorted(by: { $0.weekNumber < $1.weekNumber })) { week in
+                    let sortedWeeks = plan.weeks.sorted { $0.weekNumber < $1.weekNumber }
+                    let weeksToShow: [PlanWeek] = showAllWeeks ? sortedWeeks : Array(sortedWeeks.prefix(8))
+                    ForEach(weeksToShow) { week in
                         NavigationLink {
-                            PlanWeekDetailView(week: week)
+                            PlanWeekDetailView(plan: plan, week: week)
                         } label: {
                             HStack(spacing: 12) {
                                 Text("W\(week.weekNumber)")
@@ -244,6 +256,9 @@ struct PlanDetailView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Your progress will be lost. You can start the plan again later.")
+        }
+        .sheet(item: $logDay) { day in
+            PlanWorkoutLogView(plan: plan, planDay: day)
         }
     }
 

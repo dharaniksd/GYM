@@ -168,11 +168,9 @@ private struct StickFigure: View {
             let kneeY = unit * 6.2 + bodyOffsetY
             let footY = unit * 8.4 + bodyOffsetY
             let shoulderY = unit * 2.0 + bodyOffsetY
-            let elbowY   = unit * 3.4 + bodyOffsetY
-            let wristY   = unit * 4.8 + bodyOffsetY
 
             // Head
-            var headPath = Path(ellipseIn: CGRect(x: cx - unit * 0.7, y: headY - unit * 0.7,
+            let headPath = Path(ellipseIn: CGRect(x: cx - unit * 0.7, y: headY - unit * 0.7,
                                                    width: unit * 1.4, height: unit * 1.4))
             ctx.stroke(headPath, with: .color(color), lineWidth: max(1.2, unit * 0.22))
 

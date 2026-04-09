@@ -109,7 +109,7 @@ final class ImportManager: ObservableObject {
     // Insert helper
     private func insert(plan: RemotePlan, into context: ModelContext) async throws {
         // Ensure on main actor and model context is available
-        try await MainActor.run {
+        await MainActor.run {
             // Create template
             let template = WorkoutTemplate(title: plan.title, notes: plan.notes ?? "")
             context.insert(template)
