@@ -62,7 +62,7 @@ The `Helpers` directory contains modular single-responsibility services:
 2. **Visual Guidance:** Every exercise card and preview prominently features visual guidance (images or videos) to ensure proper form.
 3. **Local-First & Private:** Data belongs to the user. Core data is local to the device and only synced securely via the user's personal iCloud account. Health data interactions are completely governed by strict HealthKit privacy policies.
 
-Explore the source code to dive deeper, starting at `GYMApp.swift` to see the initialization phase, and navigating through `Views/` for a look at the SwiftUI composition.
+Explore the source code to dive deeper, starting at `FitSync/FitSyncApp.swift` to see the initialization phase, and navigating through `Views/` for a look at the SwiftUI composition.
 
 ---
 
