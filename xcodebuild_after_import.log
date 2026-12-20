@@ -1,6 +1,0 @@
-Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme GYM -configuration Debug -sdk iphonesimulator -destination id=5FE15D1C-4BE0-4C57-9DD8-BCB32FB1EFC0 clean build
-
-Build settings from command line:
-    SDKROOT = iphonesimulator26.4
-
